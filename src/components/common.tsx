@@ -57,8 +57,8 @@ export function CTA() {
             Get Directions <ArrowUpRight size={18} aria-hidden="true" />
           </a>
           <p className="visit-help">
-            Our workshop is beside New Lucky Auto Parts, the landmark shown in
-            Google Maps. Choose your starting point for directions.
+            Find Sahu Fabrication Works on Google Maps. Choose your starting
+            point for directions to our workshop.
           </p>
           <span className="visit-arrow" aria-hidden="true">
             <svg className="visit-arrow-wide" viewBox="0 0 320 116">
@@ -74,7 +74,7 @@ export function CTA() {
         </div>
         <div className="visit-map">
           <iframe
-            title="Sahu Fabrication Works location, beside New Lucky Auto Parts in Louis Wadi"
+            title="Sahu Fabrication Works on Google Maps, Louis Wadi, Thane West"
             src={mapEmbedLink}
             loading="lazy"
             referrerPolicy="no-referrer"

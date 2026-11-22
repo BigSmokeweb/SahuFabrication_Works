@@ -16,17 +16,21 @@ it("publishes the owner-confirmed address beside New Lucky Auto Parts", () => {
     "Beside New Lucky Autoparts, near Riddhi Siddhi Complex, Apartment, Louis Wadi, Thane West, Thane, Maharashtra 400604, India",
   );
 });
-it("uses the neighbouring shop for maps and lets visitors choose their origin", () => {
+it("links maps and directions to the exact Sahu listing with an open origin", () => {
   const directions = new URL(directionsLink);
   const embed = new URL(mapEmbedLink);
   expect(directions.origin).toBe("https://www.google.com");
-  expect(directions.pathname).toBe("/maps/dir/");
-  expect(directions.searchParams.get("destination")).toBe(
-    "NEW LUCKY AUTO PARTS, near Riddhi Siddhi Complex, Apartment, Louis Wadi, Thane West, Thane, Maharashtra 400604, India",
+  expect(decodeURIComponent(directions.pathname)).toContain(
+    "/maps/dir//Sahu Fabrication Works,",
+  );
+  expect(directions.pathname).toContain(
+    "!1s0x3be7b96440bfed79:0x34ea90195f1d1ef",
   );
   expect(directions.searchParams.has("origin")).toBe(false);
-  expect(embed.searchParams.get("q")).toBe(
-    directions.searchParams.get("destination"),
+  expect(embed.origin).toBe("https://www.google.com");
+  expect(embed.pathname).toBe("/maps/embed");
+  expect(embed.searchParams.get("pb")).toContain(
+    "0x3be7b96440bfed79:0x34ea90195f1d1ef!2sSahu Fabrication Works",
   );
 });
 it("formats contact links", () => {

@@ -33,9 +33,9 @@ Our services cover homes, housing societies, retail shops, garages, offices and 
 
 Beside **New Lucky Autoparts**, near Riddhi Siddhi Complex, Apartment, Louis Wadi, Thane West, Thane, Maharashtra 400604, India
 
-[**Get directions**](https://www.google.com/maps/dir/?api=1&destination=NEW%20LUCKY%20AUTO%20PARTS%2C%20near%20Riddhi%20Siddhi%20Complex%2C%20Apartment%2C%20Louis%20Wadi%2C%20Thane%20West%2C%20Thane%2C%20Maharashtra%20400604%2C%20India)
+[**View Sahu Fabrication Works on Google Maps**](https://maps.app.goo.gl/JN7yfYjikLEkuGYd8)
 
-The workshop is beside New Lucky Auto Parts. Directions use this neighbouring business as the map landmark. You are welcome to visit and discuss your project, measurements and material preferences in person.
+Our workshop has its own Google Maps listing and is beside New Lucky Autoparts. You are welcome to visit and discuss your project, measurements and material preferences in person.
 
 _Product images are visual concepts, rather than photographs of completed Sahu projects._
 
