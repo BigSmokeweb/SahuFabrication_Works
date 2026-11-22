@@ -13,7 +13,7 @@ it("keeps the unconfirmed phone and establishment year unpublished", () => {
 });
 it("publishes the owner-confirmed address beside New Lucky Auto Parts", () => {
   expect(business.verifiedAddress).toBe(
-    "Beside New Lucky Auto Parts, near Riddhi Siddhi Apartment, Louis Wadi, Thane West, Thane, Maharashtra 400604, India",
+    "Beside New Lucky Autoparts, near Riddhi Siddhi Complex, Apartment, Louis Wadi, Thane West, Thane, Maharashtra 400604, India",
   );
 });
 it("uses the neighbouring shop for maps and lets visitors choose their origin", () => {
@@ -22,7 +22,7 @@ it("uses the neighbouring shop for maps and lets visitors choose their origin", 
   expect(directions.origin).toBe("https://www.google.com");
   expect(directions.pathname).toBe("/maps/dir/");
   expect(directions.searchParams.get("destination")).toBe(
-    "NEW LUCKY AUTO PARTS, near Riddhi Siddhi Apartment, Louis Wadi, Thane West, Thane, Maharashtra 400604, India",
+    "NEW LUCKY AUTO PARTS, near Riddhi Siddhi Complex, Apartment, Louis Wadi, Thane West, Thane, Maharashtra 400604, India",
   );
   expect(directions.searchParams.has("origin")).toBe(false);
   expect(embed.searchParams.get("q")).toBe(
