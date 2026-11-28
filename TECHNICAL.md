@@ -28,7 +28,8 @@ npm run start
 
 - Home with an accessible manual slider, company introduction, service categories and enquiry CTAs.
 - About, products/services, 35 distinct category/product detail URLs, gallery with filters and keyboard-accessible image dialog, contact, privacy and 404.
-- Responsive navigation, skip link, focus indicators, reduced-motion support and original product visuals.
+- Rounded responsive navigation with a searchable services mega menu, seven category selectors, direct product links, keyboard dismissal and outside-click closing. Search filters the local service catalogue without sending queries to a third party.
+- Skip link, focus indicators, reduced-motion support and original product visuals.
 - React Hook Form and Zod enquiry validation; matching server validation, request-size limits, same-origin checks, honeypot, shared Upstash rate limits, Resend plain-text email and idempotency keys.
 - Copy-enquiry fallback; no draft or customer data stored in browser storage.
 - Nonce-based script CSP, security headers, preview noindex, sitemap and robots routes.

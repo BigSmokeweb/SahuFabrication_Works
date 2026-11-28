@@ -1,6 +1,68 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { categories, services } from "../../src/lib/services";
+test("service mega menu supports categories, search, dismissal and mobile navigation", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const trigger = page.getByRole("button", {
+    name: "Products & Services",
+    exact: true,
+  });
+  const panel = page.locator("#services-discovery");
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(panel.locator(".discovery-grid a")).toHaveCount(10);
+  const accessibility = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(accessibility.violations).toEqual([]);
+  await panel
+    .getByRole("button", {
+      name: "Site Safety & Traffic Fittings",
+      exact: true,
+    })
+    .click();
+  await expect(panel.locator(".discovery-grid a")).toHaveCount(4);
+  const search = page.getByRole("searchbox", {
+    name: "Search products and services",
+  });
+  await search.fill("polycarbonate");
+  await expect(panel.locator(".discovery-grid a")).toHaveCount(1);
+  await expect(
+    panel.getByRole("link", { name: /Polycarbonate rolling shutters/ }),
+  ).toBeVisible();
+  await search.fill("unavailable-service");
+  await expect(
+    panel.getByRole("heading", { name: "No matching services" }),
+  ).toBeVisible();
+  await search.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.locator("main").click({ position: { x: 1, y: 1 } });
+  await expect(panel).toHaveCount(0);
+  for (const width of [320, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.getByRole("button", { name: "Open navigation" }).click();
+    await trigger.click();
+    await search.fill("polycarbonate");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      String(width),
+    ).toBe(true);
+    await panel
+      .getByRole("link", { name: /Polycarbonate rolling shutters/ })
+      .click();
+    await expect(page).toHaveURL(/\/services\/polycarbonate-rolling-shutters$/);
+    await expect(
+      page.getByRole("button", { name: "Open navigation" }),
+    ).toBeVisible();
+    await expect(panel).toHaveCount(0);
+  }
+});
 test("detailed service guide supports navigation, keyboard FAQs and a selected enquiry", async ({
   page,
 }) => {
