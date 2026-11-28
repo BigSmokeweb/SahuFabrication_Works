@@ -15,6 +15,7 @@ src/lib/business-pending.ts
 
 # Local design sources, exports and working notes (preserved on disk).
 /Images/
+/New/
 /ASSETS.md
 /PALETTE.md
 /RELEASE-REPORT.md
