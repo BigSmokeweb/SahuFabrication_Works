@@ -41,6 +41,8 @@ Next.js 16.4.6, React 19.3.1, strict TypeScript, Tailwind CSS, Lucide, React Hoo
 
 ## Workshop photographs
 
+The local `Images/` folder contains 44 owner-supplied files, including two exact duplicates. The 42 unique images have optimized WebP copies in `public/images/gallery/`. Stable Photo 01–42 identifiers and original filename mappings are in `src/lib/gallery-photos.ts`; titles await the owner's annotations. The collection includes photographs and reference images. Originals remain local and excluded from Git. The full-image viewer supports previous/next controls, arrow keys, Escape and focus restoration.
+
 The three files in `public/images/workshop/` were sourced from the owner-supplied [Google Maps listing](https://maps.app.goo.gl/JN7yfYjikLEkuGYd8), where they are attributed to Sahu Fabrication Works and dated November 2026. Added at the owner's request on 28 November 2026. Images were converted to WebP without altering their content; the website uses responsive crops. The original dimensions are 1448×1086 (frontage) and 1086×1448 (side and interior). Frontage photo ID: `CIABIhAd6ZZ9GUdbBdBTIMyXRHm2`; side photo ID: `CIABIhBi03ts6Vl1UKYvmddF-Zn0`; interior photo ID: `CIABIhDADOFlO0MukzRXl_eRclfM`. Shop photos are shown on Home, About, Gallery and Contact. Product concept images remain identified separately in the gallery.
 
 ## Business configuration

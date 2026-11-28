@@ -478,6 +478,83 @@ header {
   margin-bottom: 44px;
   border-bottom: 1px solid var(--line);
 }
+.photo-collection {
+  padding-bottom: 44px;
+  margin-bottom: 44px;
+  border-bottom: 1px solid var(--line);
+}
+.photo-collection > .eyebrow {
+  color: var(--accent);
+}
+.photo-collection h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 12px 0;
+}
+.photo-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+.collection-photo {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--snow);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.collection-photo > img {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: contain;
+  background: var(--platinum);
+}
+.collection-photo > span {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 18px;
+  font-weight: 600;
+}
+.collection-photo:hover {
+  border-color: var(--accent);
+}
+.collection-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+.collection-controls > div {
+  text-align: center;
+}
+.collection-controls p {
+  margin: 0;
+  font-size: 13px;
+}
+.collection-controls .button {
+  min-width: 48px;
+  padding: 12px;
+}
+.collection-dialog .lightbox-content > img {
+  object-fit: contain;
+  max-height: 65dvh;
+}
+@media (max-width: 1000px) {
+  .photo-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .photo-collection-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .workshop-gallery .eyebrow {
   color: var(--accent);
 }

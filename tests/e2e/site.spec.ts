@@ -176,6 +176,27 @@ test("slider and gallery filter/lightbox work with keyboard", async ({
   await expect(page.getByRole("dialog")).not.toBeVisible();
   await expect(page.locator(".gallery-item")).toBeFocused();
 });
+test("photo collection supports browsing and restores focus after closing", async ({
+  page,
+}) => {
+  await page.goto("/gallery");
+  const firstPhoto = page.getByRole("button", {
+    name: "Open Photo 01",
+    exact: true,
+  });
+  await firstPhoto.click();
+  const preview = page.getByRole("dialog", { name: "Photo 01", exact: true });
+  await expect(preview).toBeVisible();
+  await preview.getByRole("button", { name: "Next photo" }).click();
+  await expect(
+    page.getByRole("dialog", { name: "Photo 02", exact: true }),
+  ).toBeVisible();
+  await page.keyboard.press("ArrowLeft");
+  await expect(preview).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(preview).not.toBeVisible();
+  await expect(firstPhoto).toBeFocused();
+});
 test("form validation and unavailable delivery are explicit", async ({
   page,
 }) => {
