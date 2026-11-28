@@ -28,6 +28,7 @@ npm run start
 
 - Home with an accessible manual slider, company introduction, service categories and enquiry CTAs.
 - About, products/services, 35 distinct category/product detail URLs, gallery with filters and keyboard-accessible image dialog, contact, privacy and 404.
+- Service landing pages include a compact enquiry form with the service preselected, configuration cards, quotation guidance, six workflow cards, applications, keyboard-accessible guide tabs, FAQs and related products. The shared form and delivery checks are reused by the contact page. Detailed content is server rendered; inactive guide panels remain in the HTML.
 - Rounded responsive navigation with a searchable services mega menu, seven category selectors, direct product links, keyboard dismissal and outside-click closing. Search filters the local service catalogue without sending queries to a third party.
 - Skip link, focus indicators, reduced-motion support and original product visuals.
 - React Hook Form and Zod enquiry validation; matching server validation, request-size limits, same-origin checks, honeypot, shared Upstash rate limits, Resend plain-text email and idempotency keys.

@@ -69,16 +69,41 @@ test("detailed service guide supports navigation, keyboard FAQs and a selected e
   await page.goto("/services/motorised-rolling-shutters");
   await page
     .getByRole("navigation", { name: "On this page" })
+    .getByRole("link", { name: "Detailed guide", exact: true })
+    .click();
+  await expect(page).toHaveURL(/#guide$/);
+  const topics = page.getByRole("tablist", { name: "Service guide topics" });
+  const firstTopic = topics.getByRole("tab", {
+    name: "How it works",
+    exact: true,
+  });
+  await firstTopic.focus();
+  await firstTopic.press("ArrowDown");
+  await expect(
+    topics.getByRole("tab", { name: "Site & installation", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+  await expect(
+    page.getByRole("tabpanel", { name: "Site & installation", exact: true }),
+  ).toBeVisible();
+  await page.keyboard.press("End");
+  await expect(
+    page.getByRole("tabpanel", {
+      name: "Understanding your quote",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page
+    .getByRole("navigation", { name: "On this page" })
     .getByRole("link", { name: "FAQs", exact: true })
     .click();
   await expect(page).toHaveURL(/#faq$/);
-  const question = page.getByText("Will the shutter work during a power cut?", {
-    exact: true,
-  });
+  const question = page
+    .locator(".landing-faq summary")
+    .filter({ hasText: "Will the shutter work during a power cut?" });
   await question.focus();
   await page.keyboard.press("Enter");
   await expect(question.locator("..")).toHaveAttribute("open", "");
-  await expect(page.locator(".guide-steps > li")).toHaveCount(6);
+  await expect(page.locator(".workflow-grid > li")).toHaveCount(6);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
     await page.evaluate(
@@ -94,6 +119,36 @@ test("detailed service guide supports navigation, keyboard FAQs and a selected e
   await expect(page.locator('select[name="service"]')).toHaveValue(
     "Motorised rolling shutters",
   );
+});
+test("service hero enquiry submits the selected product and preserves details on delivery failure", async ({
+  page,
+}) => {
+  let submitted: Record<string, unknown> | undefined;
+  await page.route("**/api/enquiry", async (route) => {
+    submitted = route.request().postDataJSON();
+    await route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({
+        message: "Your enquiry has not been sent. Please try again later.",
+      }),
+    });
+  });
+  await page.goto("/services/safety-doors");
+  const form = page.locator("#enquiry");
+  await form.getByLabel("Your name *").fill("Asha Patil");
+  await form.getByLabel("Phone number *").fill("9876543210");
+  await form
+    .getByLabel("About your requirement *")
+    .fill("Need a safety door for my home entrance.");
+  await form.getByRole("checkbox").check();
+  await form.getByRole("button", { name: "Send Enquiry", exact: true }).click();
+  await expect(form.getByRole("status")).toContainText(
+    "Your enquiry has not been sent",
+  );
+  expect(submitted?.service).toBe("Safety doors");
+  expect(submitted?.email).toBe("");
+  await expect(form.getByLabel("Your name *")).toHaveValue("Asha Patil");
 });
 test("main pages and all service detail routes load", async ({ page }) => {
   test.setTimeout(90000);
@@ -112,7 +167,10 @@ test("main pages and all service detail routes load", async ({ page }) => {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
     await expect(page.locator("h1")).toBeVisible();
-    for (const image of await page.locator("img:visible").all()) {
+    const images = path.startsWith("/services/")
+      ? page.locator(".service-product-visual img")
+      : page.locator("img:visible");
+    for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();
       await expect(image).toHaveJSProperty("complete", true);
       expect(

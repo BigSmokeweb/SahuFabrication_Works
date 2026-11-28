@@ -3,6 +3,38 @@ import Image from "next/image";
 import { categories } from "@/lib/services";
 import { business, directionsLink, mapEmbedLink } from "@/lib/business";
 import { ArrowUpRight, MapPin, ChevronRight, House } from "lucide-react";
+export function Breadcrumb({
+  items,
+}: {
+  items: { label: string; href?: string }[];
+}) {
+  return (
+    <nav aria-label="Breadcrumb" className="breadcrumb">
+      <ol>
+        <li>
+          <Link href="/">
+            <House size={14} aria-hidden="true" />
+            Home
+          </Link>
+        </li>
+        {items.map((item, index) => (
+          <li key={item.label}>
+            <ChevronRight size={13} aria-hidden="true" />
+            {item.href ? (
+              <Link href={item.href}>{item.label}</Link>
+            ) : (
+              <span
+                aria-current={index === items.length - 1 ? "page" : undefined}
+              >
+                {item.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
 export function PageHeading({
   eyebrow,
   title,
@@ -17,32 +49,7 @@ export function PageHeading({
   return (
     <section className="page-heading">
       <div className="wrap">
-        <nav aria-label="Breadcrumb" className="breadcrumb">
-          <ol>
-            <li>
-              <Link href="/">
-                <House size={14} aria-hidden="true" />
-                Home
-              </Link>
-            </li>
-            {(breadcrumbs || [{ label: eyebrow }]).map((item, index, items) => (
-              <li key={item.label}>
-                <ChevronRight size={13} aria-hidden="true" />
-                {item.href ? (
-                  <Link href={item.href}>{item.label}</Link>
-                ) : (
-                  <span
-                    aria-current={
-                      index === items.length - 1 ? "page" : undefined
-                    }
-                  >
-                    {item.label}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <Breadcrumb items={breadcrumbs || [{ label: eyebrow }]} />
         <div className="heading-copy">
           <h1>{title}</h1>
           {description && <p>{description}</p>}

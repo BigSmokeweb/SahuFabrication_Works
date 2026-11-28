@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/common";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { isEnquiryDeliveryConfigured } from "@/lib/enquiry-config";
 import {
   business,
   directionsLink,
@@ -18,16 +19,7 @@ export default async function Contact({
   searchParams: Promise<{ service?: string }>;
 }) {
   const { service } = await searchParams;
-  const enabled =
-    [
-      "RESEND_API_KEY",
-      "ENQUIRY_TO_EMAIL",
-      "ENQUIRY_FROM_EMAIL",
-      "UPSTASH_REDIS_REST_URL",
-      "UPSTASH_REDIS_REST_TOKEN",
-      "RATE_LIMIT_SALT",
-      "SITE_URL",
-    ].every((k) => !!process.env[k]) && process.env.VERCEL === "1";
+  const enabled = isEnquiryDeliveryConfigured();
   return (
     <>
       <PageHeading
