@@ -197,6 +197,54 @@ test("photo collection supports browsing and restores focus after closing", asyn
   await expect(preview).not.toBeVisible();
   await expect(firstPhoto).toBeFocused();
 });
+test("gallery name drafts survive reloads and export the correct photo mapping", async ({
+  page,
+}) => {
+  await page.goto("/gallery");
+  await page
+    .getByRole("button", { name: "Edit photo names", exact: true })
+    .click();
+  await page
+    .getByRole("textbox", { name: "Photo 01 name", exact: true })
+    .fill("Motorised steel shutter");
+  await page.reload();
+  await expect(
+    page.getByRole("button", {
+      name: "Open Motorised steel shutter",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Edit photo names", exact: true })
+    .click();
+  await expect(
+    page.getByRole("textbox", { name: "Photo 01 name", exact: true }),
+  ).toHaveValue("Motorised steel shutter");
+  await page.getByRole("button", { name: "Done editing", exact: true }).click();
+  await expect(
+    page.getByRole("textbox", { name: "Photo 01 name", exact: true }),
+  ).toHaveCount(0);
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export names", exact: true }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("sahu-gallery-photo-names.json");
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(Buffer.from(chunk));
+  const payload = JSON.parse(Buffer.concat(chunks).toString());
+  expect(
+    payload.photos.find((photo: { id: string }) => photo.id === "01"),
+  ).toMatchObject({
+    name: "Motorised steel shutter",
+    src: "/images/gallery/photo-01.webp",
+  });
+  await page
+    .getByRole("button", { name: "Open Motorised steel shutter", exact: true })
+    .click();
+  await expect(
+    page.getByRole("dialog", { name: "Motorised steel shutter", exact: true }),
+  ).toBeVisible();
+});
 test("form validation and unavailable delivery are explicit", async ({
   page,
 }) => {

@@ -497,6 +497,7 @@ header {
   margin-top: 24px;
 }
 .collection-photo {
+  width: 100%;
   min-width: 0;
   padding: 0;
   overflow: hidden;
@@ -506,6 +507,91 @@ header {
   color: var(--ink);
   text-align: left;
   cursor: pointer;
+}
+.collection-entry {
+  min-width: 0;
+}
+.gallery-name-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--platinum);
+}
+.gallery-name-toolbar strong {
+  font-size: 18px;
+}
+.gallery-name-toolbar p {
+  font-size: 14px;
+  margin-top: 6px;
+  max-width: 64ch;
+}
+.gallery-name-toolbar .gallery-name-help {
+  font-size: 12px;
+  color: var(--muted);
+}
+.gallery-name-progress {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 10px;
+  color: var(--accent);
+}
+.gallery-name-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+  max-width: 380px;
+}
+.gallery-name-actions .button {
+  padding: 12px 18px;
+  font-size: 13px;
+  min-height: 46px;
+}
+.gallery-name-actions .gallery-export-button {
+  background: var(--snow);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.gallery-name-actions .button:not(.gallery-export-button) {
+  background: var(--accent);
+  color: var(--snow);
+}
+.gallery-name-actions .button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.gallery-name-field {
+  padding: 14px 4px 4px;
+}
+.gallery-name-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.gallery-name-field input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--gray);
+  border-radius: 8px;
+  background: var(--snow);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+@media (max-width: 1000px) {
+  .gallery-name-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 .collection-photo > img {
   display: block;

@@ -34,12 +34,16 @@ npm run start
 - Rounded responsive navigation with a searchable services mega menu, seven category selectors, direct product links, keyboard dismissal and outside-click closing. Search filters the local service catalogue without sending queries to a third party.
 - Skip link, focus indicators, reduced-motion support and original product visuals.
 - React Hook Form and Zod enquiry validation; matching server validation, request-size limits, same-origin checks, honeypot, shared Upstash rate limits, Resend plain-text email and idempotency keys.
-- Copy-enquiry fallback; no draft or customer data stored in browser storage.
+- Copy-enquiry fallback; no enquiry draft or customer data stored in browser storage.
 - Nonce-based script CSP, security headers, preview noindex, sitemap and robots routes.
 
 ## Technology
 
 Next.js 16.4.6, React 19.3.1, strict TypeScript, Tailwind CSS, Lucide, React Hook Form, Zod, Resend and Upstash. CSS handles transitions and accessibility preferences. Pointer Events and a small interruptible spring provide hero-swipe feedback without an additional animation runtime. Content pages use server rendering so each response can have a fresh CSP nonce. No database, accounts, analytics, uploads or admin system.
+
+## Temporary gallery naming
+
+Temporary gallery naming controls store only draft photo names in this browser's localStorage (`sahu-gallery-photo-names-v1`). They do not update the server or publish names. Export names downloads `sahu-gallery-photo-names.json`, containing stable photo IDs, current image paths and chosen names. Apply the owner's exported names to `src/lib/gallery-photos.ts` when finalising; then remove `GalleryNameEditor`, `useGalleryNameDraft`, the inputs, related styling and draft-specific tests. Categories and final typography will be added after naming. Browser storage failure leaves the current draft in memory with an export reminder.
 
 ## Camera label cleanup
 
