@@ -2,62 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { categories } from "@/lib/services";
 import { business, directionsLink, mapEmbedLink } from "@/lib/business";
-import { ArrowUpRight, MapPin, ChevronRight, House } from "lucide-react";
-export function Breadcrumb({
-  items,
-}: {
-  items: { label: string; href?: string }[];
-}) {
-  return (
-    <nav aria-label="Breadcrumb" className="breadcrumb">
-      <ol>
-        <li>
-          <Link href="/">
-            <House size={14} aria-hidden="true" />
-            Home
-          </Link>
-        </li>
-        {items.map((item, index) => (
-          <li key={item.label}>
-            <ChevronRight size={13} aria-hidden="true" />
-            {item.href ? (
-              <Link href={item.href}>{item.label}</Link>
-            ) : (
-              <span
-                aria-current={index === items.length - 1 ? "page" : undefined}
-              >
-                {item.label}
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
-export function PageHeading({
-  eyebrow,
-  title,
-  description,
-  breadcrumbs,
-}: {
-  eyebrow: string;
-  title: string;
-  description?: string;
-  breadcrumbs?: { label: string; href?: string }[];
-}) {
-  return (
-    <section className="page-heading">
-      <div className="wrap">
-        <Breadcrumb items={breadcrumbs || [{ label: eyebrow }]} />
-        <div className="heading-copy">
-          <h1>{title}</h1>
-          {description && <p>{description}</p>}
-        </div>
-      </div>
-    </section>
-  );
-}
+import { ArrowUpRight, MapPin } from "lucide-react";
 export function CTA() {
   return (
     <section className="cta">

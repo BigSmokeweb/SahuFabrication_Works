@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PageHeading } from "@/components/common";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { isEnquiryDeliveryConfigured } from "@/lib/enquiry-config";
 import {
@@ -22,19 +21,10 @@ export default async function Contact({
   const enabled = isEnquiryDeliveryConfigured();
   return (
     <>
-      <PageHeading
-        eyebrow="Contact Us"
-        title="Let’s talk about your project."
-        description="A new shutter, a better entrance, or something built from scratch. Start with what you have in mind."
-      />
-      <section className="section wrap contact-layout">
+      <section className="section wrap contact-layout page-content">
         <div className="contact-info">
           <p className="eyebrow">GET IN TOUCH</p>
-          <h2>
-            Good work starts
-            <br />
-            with a conversation.
-          </h2>
+          <h1 className="content-title">Get in touch.</h1>
           <p>
             Include your site location, approximate dimensions and preferred
             service so we can understand your requirements.

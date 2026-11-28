@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PageHeading } from "@/components/common";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
@@ -8,11 +7,8 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <>
-      <PageHeading
-        eyebrow="Privacy Policy"
-        title="Your information, handled with care."
-      />
-      <article className="section wrap prose">
+      <article className="section wrap prose page-content">
+        <h1 className="content-title">Privacy policy.</h1>
         <p className="notice">
           This notice describes the implemented enquiry flow. The business must
           confirm its contact channel, retention schedule and applicable privacy

@@ -99,6 +99,32 @@ p {
 .section {
   padding-block: 100px;
 }
+.section.page-content {
+  padding-block: 56px 80px;
+}
+.content-title {
+  font-size: clamp(30px, 3.5vw, 44px);
+  font-weight: 750;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+.content-intro {
+  max-width: 70ch;
+  margin-bottom: 30px;
+}
+.service-catalogue .category-block:first-of-type {
+  padding-top: 16px;
+}
+@media (max-width: 700px) {
+  .section.page-content {
+    padding-block: 36px 60px;
+  }
+  .content-title {
+    font-size: 30px;
+    margin-bottom: 20px;
+  }
+}
 .eyebrow {
   font-size: 13px;
   letter-spacing: 0.16em;
@@ -804,77 +830,6 @@ footer .brand strong {
   font-size: 11px;
   color: var(--slate);
 }
-.page-heading {
-  background: linear-gradient(110deg, var(--platinum), #fcfbfa);
-  padding: 18px 0 38px;
-  border-bottom: 1px solid var(--line);
-}
-.page-heading + .section {
-  padding-top: 56px;
-}
-.breadcrumb {
-  color: var(--iron);
-  font-size: 12px;
-  margin-bottom: 24px;
-}
-.breadcrumb ol {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 10px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.breadcrumb li {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  line-height: 1.5;
-}
-.breadcrumb li > svg {
-  flex-shrink: 0;
-  color: var(--gray);
-}
-.breadcrumb a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-block: 10px;
-}
-.breadcrumb a:hover {
-  color: var(--brand-red);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.breadcrumb [aria-current="page"] {
-  color: var(--ink);
-  font-weight: 600;
-  padding-block: 10px;
-}
-.heading-copy {
-  padding-left: 24px;
-  border-left: 3px solid var(--brand-red);
-}
-.heading-copy p {
-  max-width: 70ch;
-  margin: 14px 0 0;
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-.page-heading h1 {
-  font-size: clamp(30px, 3.5vw, 48px);
-  font-weight: 750;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  max-width: 900px;
-  margin: 0;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
 .category-block {
   padding-block: 65px;
   border-bottom: 1px solid var(--line);
@@ -1550,33 +1505,6 @@ footer .brand strong {
   }
   footer {
     padding-top: 50px;
-  }
-  .page-heading {
-    padding: 10px 0 28px;
-  }
-  .breadcrumb {
-    margin-bottom: 18px;
-  }
-  .breadcrumb a,
-  .breadcrumb [aria-current="page"] {
-    padding-block: 5px;
-  }
-  .breadcrumb ol,
-  .breadcrumb li {
-    column-gap: 7px;
-  }
-  .page-heading + .section {
-    padding-top: 40px;
-  }
-  .page-heading h1 {
-    font-size: clamp(28px, 7.5vw, 36px);
-  }
-  .heading-copy {
-    padding-left: 16px;
-  }
-  .heading-copy p {
-    font-size: 15px;
-    margin-top: 12px;
   }
   .category-layout,
   .contact-layout {

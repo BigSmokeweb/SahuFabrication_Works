@@ -137,6 +137,7 @@ test("main pages and all service detail routes load", async ({ page }) => {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
     await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator(".page-heading, .breadcrumb")).toHaveCount(0);
     if (path.startsWith("/services/")) {
       await expect(
         page.locator(".service-hero, .service-section-nav, #enquiry"),

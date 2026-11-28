@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { categories } from "@/lib/services";
-import { CTA, PageHeading } from "@/components/common";
+import { CTA } from "@/components/common";
 export const metadata: Metadata = {
   title: "Products & Services",
   description:
@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 export default function Services() {
   return (
     <>
-      <PageHeading
-        eyebrow="Products & Services"
-        title="The right solution starts here."
-        description="Explore our shutters, gates, grilles, aluminium work, fabrication and site-safety fittings. Open a service for detailed guidance on options, installation, care and planning your enquiry."
-      />
-      <section className="section wrap">
+      <section className="section wrap page-content service-catalogue">
+        <h1 className="content-title">Products &amp; services.</h1>
+        <p className="content-intro">
+          Explore our range and open a service for details on options, fitting
+          and care.
+        </p>
         {categories.map((c) => (
           <article className="category-block" key={c.slug}>
             <div className="category-layout">

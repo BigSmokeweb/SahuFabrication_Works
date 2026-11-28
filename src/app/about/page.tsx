@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CTA, PageHeading } from "@/components/common";
+import { CTA } from "@/components/common";
 import { Check } from "lucide-react";
 export const metadata: Metadata = {
   title: "About Us",
@@ -10,12 +10,7 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <>
-      <PageHeading
-        eyebrow="About Us"
-        title="Practical metalwork. Personal attention."
-        description="Fabrication solutions for the places you call home, and the spaces where you do business."
-      />
-      <section className="section wrap about-section">
+      <section className="section wrap about-section page-content">
         <div className="about-visual">
           <Image
             src="/images/hero.webp"
@@ -29,12 +24,8 @@ export default function About() {
           </div>
         </div>
         <div className="about-copy">
-          <p className="eyebrow">WHO WE ARE</p>
-          <h2>
-            Made around
-            <br />
-            your requirements.
-          </h2>
+          <p className="eyebrow">ABOUT US</p>
+          <h1 className="content-title">Sahu Fabrication Works.</h1>
           <p>
             Sahu Fabrication Works offers rolling shutters, gates, safety doors,
             aluminium windows and general fabrication in Thane West.

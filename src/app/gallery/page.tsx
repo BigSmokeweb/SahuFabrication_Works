@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeading, CTA } from "@/components/common";
+import { CTA } from "@/components/common";
 import { Gallery } from "@/components/gallery";
 export const metadata: Metadata = {
   title: "Product & Project Gallery",
@@ -9,12 +9,8 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <>
-      <PageHeading
-        eyebrow="Gallery"
-        title="Explore the possibilities."
-        description="A closer look at our product categories. Select an image to explore the details."
-      />
-      <section className="section wrap">
+      <section className="section wrap page-content">
+        <h1 className="content-title">Our product gallery.</h1>
         <p className="notice">
           Product illustrations and AI-generated visuals. Verified project
           photography is awaiting owner approval.
