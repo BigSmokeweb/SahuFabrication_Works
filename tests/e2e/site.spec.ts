@@ -189,7 +189,7 @@ test("photo collection supports browsing and restores focus after closing", asyn
   await expect(preview).toBeVisible();
   await preview.getByRole("button", { name: "Next photo" }).click();
   await expect(
-    page.getByRole("dialog", { name: "Photo 02", exact: true }),
+    page.getByRole("dialog", { name: "Photo 03", exact: true }),
   ).toBeVisible();
   await page.keyboard.press("ArrowLeft");
   await expect(preview).toBeVisible();
