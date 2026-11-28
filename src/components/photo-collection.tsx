@@ -41,11 +41,11 @@ export function PhotoCollection() {
       className="photo-collection"
       aria-labelledby="photo-collection-title"
     >
-      <p className="eyebrow">PHOTO COLLECTION</p>
-      <h2 id="photo-collection-title">A closer look.</h2>
+      <p className="eyebrow">OUR WORK</p>
+      <h2 id="photo-collection-title">Fabrication in practice.</h2>
       <p>
-        Browse our collection of {galleryPhotos.length} photographs and
-        reference images. Select any image for a full view.
+        A selection of work we’ve done at Sahu Fabrication Works. Select any
+        photograph for a closer look.
       </p>
       <div className="photo-collection-grid">
         {galleryPhotos.map((photo, index) => (

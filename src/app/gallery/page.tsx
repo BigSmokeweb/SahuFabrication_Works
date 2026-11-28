@@ -4,15 +4,15 @@ import { Gallery } from "@/components/gallery";
 import { WorkshopGallery } from "@/components/workshop-gallery";
 import { PhotoCollection } from "@/components/photo-collection";
 export const metadata: Metadata = {
-  title: "Workshop & Product Gallery",
+  title: "Our Work Gallery",
   description:
-    "See real photographs of our Louis Wadi workshop and explore shutter, gate, aluminium window and fabrication product visuals.",
+    "Explore a selection of fabrication work by Sahu Fabrication Works, alongside photographs of our shops in Louis Wadi, Thane West.",
 };
 export default function GalleryPage() {
   return (
     <>
       <section className="section wrap page-content">
-        <h1 className="content-title">Workshop &amp; product gallery.</h1>
+        <h1 className="content-title">Some of our work.</h1>
         <PhotoCollection />
         <WorkshopGallery />
         <h2 className="product-gallery-heading">Explore our product range.</h2>
