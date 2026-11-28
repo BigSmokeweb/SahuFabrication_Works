@@ -41,6 +41,14 @@ npm run start
 
 Next.js 16.4.6, React 19.3.1, strict TypeScript, Tailwind CSS, Lucide, React Hook Form, Zod, Resend and Upstash. CSS handles transitions and accessibility preferences. Pointer Events and a small interruptible spring provide hero-swipe feedback without an additional animation runtime. Content pages use server rendering so each response can have a fresh CSP nonce. No database, accounts, analytics, uploads or admin system.
 
+## Camera label cleanup
+
+Photos 51, 53, 57, 59, 60, 61 and 62 use edited `photo-<id>-clean.webp` assets in `public/images/gallery/`. The built-in image editing tool removed their Realme camera branding and date/time overlays. Original photographs remain in the local `New/2026-11-28/` folder. New asset filenames ensure the gallery requests the cleaned versions instead of cached originals. No other gallery photographs were replaced.
+
+The same editing prompt was used for all seven images:
+
+> Edit target: the provided real photograph of completed fabrication work. Remove only the yellow 'realme' camera label, the white 'Shot on realme C3' text, and the date/time stamp immediately below it near the bottom center. Seamlessly reconstruct the small areas covered by this camera overlay using the immediately surrounding scene textures. Preserve the original photograph, full framing, aspect ratio, lighting, colours, all architecture, shutters, metalwork, background, objects, and every other sign/text exactly. Do not crop, redesign, beautify, change materials, add objects, or alter any other details. This is a precise camera-label cleanup for a portfolio photograph, not a new rendering.
+
 ## Workshop photographs
 
 The gallery contains 52 selected work photographs, with optimized WebP copies in `public/images/gallery/`. Stable photo identifiers and original filename mappings are in `src/lib/gallery-photos.ts`; names await the owner's annotations. Existing identifiers stay unchanged when images are removed; the latest additions are Photos 44–71. Two exact duplicate originals were deleted after hash verification. Nineteen repetitive, blurry or unsuitable images were removed from the active gallery and moved with their originals to `E:\Sahu\Sahu-Local-Archive\gallery-not-used`. The local `Images/` folder now contains the 24 retained originals and stays excluded from Git. The full-image viewer supports previous/next controls, arrow keys, Escape and focus restoration.

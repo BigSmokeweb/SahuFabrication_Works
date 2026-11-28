@@ -253,9 +253,9 @@ export const galleryPhotos = [
   {
     id: "51",
     title: "Photo 51",
-    src: "/images/gallery/photo-51.webp",
-    width: 1200,
-    height: 1600,
+    src: "/images/gallery/photo-51-clean.webp",
+    width: 1086,
+    height: 1448,
     sourceFile:
       "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.31 PM (1).jpeg",
   },
@@ -271,9 +271,9 @@ export const galleryPhotos = [
   {
     id: "53",
     title: "Photo 53",
-    src: "/images/gallery/photo-53.webp",
-    width: 1200,
-    height: 1600,
+    src: "/images/gallery/photo-53-clean.webp",
+    width: 1086,
+    height: 1448,
     sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.31 PM.jpeg",
   },
   {
@@ -305,9 +305,9 @@ export const galleryPhotos = [
   {
     id: "57",
     title: "Photo 57",
-    src: "/images/gallery/photo-57.webp",
-    width: 1200,
-    height: 1600,
+    src: "/images/gallery/photo-57-clean.webp",
+    width: 1086,
+    height: 1448,
     sourceFile:
       "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.34 PM (1).jpeg",
   },
@@ -322,35 +322,35 @@ export const galleryPhotos = [
   {
     id: "59",
     title: "Photo 59",
-    src: "/images/gallery/photo-59.webp",
-    width: 1200,
-    height: 1600,
+    src: "/images/gallery/photo-59-clean.webp",
+    width: 1086,
+    height: 1448,
     sourceFile:
       "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.35 PM (1).jpeg",
   },
   {
     id: "60",
     title: "Photo 60",
-    src: "/images/gallery/photo-60.webp",
-    width: 1600,
-    height: 1200,
+    src: "/images/gallery/photo-60-clean.webp",
+    width: 1448,
+    height: 1086,
     sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.36 PM.jpeg",
   },
   {
     id: "61",
     title: "Photo 61",
-    src: "/images/gallery/photo-61.webp",
-    width: 1200,
-    height: 1600,
+    src: "/images/gallery/photo-61-clean.webp",
+    width: 1086,
+    height: 1448,
     sourceFile:
       "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.37 PM (2).jpeg",
   },
   {
     id: "62",
     title: "Photo 62",
-    src: "/images/gallery/photo-62.webp",
-    width: 1600,
-    height: 1200,
+    src: "/images/gallery/photo-62-clean.webp",
+    width: 1448,
+    height: 1086,
     sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.37 PM.jpeg",
   },
   {
