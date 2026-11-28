@@ -7,6 +7,7 @@ import {
   whatsappLink,
 } from "../../src/lib/business";
 import { categories, services } from "../../src/lib/services";
+import { getServiceGuide } from "../../src/lib/service-guides";
 it("keeps the unconfirmed phone and establishment year unpublished", () => {
   expect(business.verifiedPhone).toBeNull();
   expect(business.established).toBeNull();
@@ -37,8 +38,25 @@ it("formats contact links", () => {
   expect(phoneLink("98690 24674")).toBe("tel:+919869024674");
   expect(whatsappLink("9869024674")).toBe("https://wa.me/919869024674");
 });
-it("includes all 22 supplied services with unique URLs", () => {
-  expect(services).toHaveLength(22);
-  expect(new Set(services.map((s) => s.slug)).size).toBe(22);
-  expect(categories).toHaveLength(6);
+it("includes all 29 supplied services with unique product URLs", () => {
+  expect(services).toHaveLength(29);
+  expect(new Set(services.map((s) => s.slug)).size).toBe(29);
+  expect(categories).toHaveLength(7);
+});
+it("resolves every guide and gives individual products distinct explanations", () => {
+  for (const category of categories)
+    expect(getServiceGuide(category.slug)).not.toBeNull();
+  const introductions = services.map((service) => {
+    const guide = getServiceGuide(service.slug);
+    expect(guide, service.title).not.toBeNull();
+    expect(guide!.faqs.length).toBeGreaterThanOrEqual(4);
+    if (service.slug !== service.category.slug) {
+      expect(guide!.mechanism).not.toBe(
+        getServiceGuide(service.category.slug)!.mechanism,
+      );
+    }
+    return guide!.overview[0];
+  });
+  expect(new Set(introductions).size).toBe(services.length);
+  expect(getServiceGuide("unknown-service")).toBeNull();
 });

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Illustration of site safety barriers, speed breaker and delineator posts">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#e9ecef"/><stop offset="1" stop-color="#ced4da"/></linearGradient><linearGradient id="body" x2="0" y2="1"><stop stop-color="#f8f9fa"/><stop offset="1" stop-color="#adb5bd"/></linearGradient></defs>
+<path fill="url(#bg)" d="M0 0h1200v800H0z"/><path fill="#adb5bd" opacity=".5" d="m0 660 1200-190v330H0z"/>
+<ellipse cx="610" cy="630" rx="420" ry="65" fill="#343a40" opacity=".12"/>
+<g stroke="#495057" stroke-width="8" stroke-linejoin="round"><path fill="url(#body)" d="M205 300h535l45 80-34 215H180l-20-215z"/><path fill="#b5222a" d="M205 300h535l20 42H185z" stroke="none"/><path fill="#495057" d="M205 390h535v94H205z"/><path fill="#f8f9fa" stroke="none" d="m218 390 90 94h70l-90-94zm150 0 90 94h70l-90-94zm150 0 90 94h70l-90-94z"/><path fill="#343a40" d="M165 595h110v28H165zm487 0h114v28H652z"/></g>
+<g stroke="#343a40" stroke-width="6"><path fill="#6c757d" d="M857 275h44l18 303h-80z"/><path fill="#f8f9fa" stroke="none" d="m853 355 3-49h46l3 49zm-7 112 4-49h59l3 49z"/><ellipse fill="#495057" cx="879" cy="592" rx="75" ry="22"/><path fill="#6c757d" d="M1025 353h31l13 220h-58z"/><path fill="#f8f9fa" stroke="none" d="m1023 412 2-35h33l2 35zm-5 82 2-36h42l2 36z"/><ellipse fill="#495057" cx="1041" cy="584" rx="53" ry="16"/></g>
+<path fill="#343a40" d="m283 688 570-42 58 55-582 50z"/><path fill="#f8f9fa" d="m378 681 43-3 51 57-44 4zm133-10 44-3 52 56-44 4zm134-10 44-3 53 55-44 4zm133-10 44-3 55 54-44 4z"/>
+</svg>

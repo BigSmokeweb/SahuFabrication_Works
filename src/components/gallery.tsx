@@ -69,8 +69,8 @@ export function Gallery() {
       </div>
       <p className="empty-note">
         Completed-project photographs will be added after owner approval. The
-        visuals above are AI-generated product images and do not represent
-        completed Sahu projects.
+        visuals above are product illustrations and AI-generated images, and do
+        not represent completed Sahu projects.
       </p>
       <dialog
         ref={dialog}
@@ -102,8 +102,8 @@ export function Gallery() {
             />
             <h2 id="gallery-title">{active.title}</h2>
             <p>
-              {active.short} AI-generated product visual; not a
-              completed-project photograph.
+              {active.short} Product illustration; not a completed-project
+              photograph.
             </p>
           </div>
         )}

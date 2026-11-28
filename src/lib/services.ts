@@ -16,6 +16,8 @@ export const categories = [
       "Powder-coated rolling shutters",
       "Perforated rolling shutters",
       "Motorised aluminium rolling shutters",
+      "Manual self-handling rolling shutters",
+      "Machine-operated rolling shutters",
     ],
     features: [
       "Manual and motorised options",
@@ -38,6 +40,7 @@ export const categories = [
       "Manual sliding gates",
       "Fabricated gates",
       "MS gates",
+      "MS grilles",
     ],
     features: [
       "Sliding and fabricated gate options",
@@ -97,6 +100,27 @@ export const categories = [
       "Material and finish selection for the intended use",
     ],
     applications: ["Buildings", "Commercial premises", "Custom metalwork"],
+  },
+  {
+    slug: "site-safety-fittings",
+    title: "Site Safety & Traffic Fittings",
+    short: "Clearer routes. Better organised spaces.",
+    description:
+      "Speed breaker fitting, expandable barriers, plastic road barricades and flexible traffic delineator posts for parking areas, premises and construction sites. Product selection, positioning and fixing depend on the approved site layout and the intended use.",
+    image: "/images/site-safety.svg",
+    icon: "fabrication",
+    products: [
+      "Speed breaker fitting",
+      "Plastic foldable expandable barriers",
+      "Plastic road barricades",
+      "Flexible traffic delineator posts",
+    ],
+    features: [
+      "Layouts discussed for pedestrian and vehicle movement",
+      "Temporary barriers and fixed fittings selected for the site",
+      "Surface, access and fixing requirements reviewed before work",
+    ],
+    applications: ["Parking areas", "Private premises", "Construction sites"],
   },
   {
     slug: "pvc-fittings",

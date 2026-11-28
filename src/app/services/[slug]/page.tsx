@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categories, services, findService } from "@/lib/services";
 import { PageHeading, CTA } from "@/components/common";
-import { Check } from "lucide-react";
+import { getServiceGuide } from "@/lib/service-guides";
 export function generateStaticParams() {
   return [
     ...categories.map((c) => ({ slug: c.slug })),
@@ -40,8 +40,10 @@ export default async function Service({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const p = resolve((await params).slug);
-  if (!p) notFound();
+  const slug = (await params).slug;
+  const p = resolve(slug);
+  const guide = getServiceGuide(slug);
+  if (!p || !guide) notFound();
   const { category: c, title } = p;
   return (
     <>
@@ -51,7 +53,7 @@ export default async function Service({
         description={c.short}
       />
       <section className="section wrap detail-layout">
-        <article>
+        <article className="service-guide">
           <Image
             src={c.image}
             alt={`${c.title} range`}
@@ -63,33 +65,122 @@ export default async function Service({
             Final design, specifications and availability are confirmed for your
             requirement.
           </p>
-          <h2>{title} for your space</h2>
-          <p>
-            {title === c.title
-              ? c.description
-              : `${title} are part of our ${c.title.toLowerCase()} range. ${c.description}`}
-          </p>
-          <h2>What to discuss</h2>
-          <ul className="check-list">
-            {c.features.map((f) => (
-              <li key={f}>
-                <Check />
-                {f}
-              </li>
+          <nav className="guide-index" aria-label="On this page">
+            <strong>In this guide</strong>
+            <div>
+              {[
+                ["overview", "Overview"],
+                ["how-it-works", "How it works"],
+                ["options", "Your options"],
+                ["applications", "Applications"],
+                ["process", "Our process"],
+                ["installation", "Site & installation"],
+                ["care", "Care"],
+                ["quotation", "Planning a quotation"],
+                ["faq", "FAQs"],
+              ].map(([id, label]) => (
+                <a key={id} href={`#${id}`}>
+                  {label}
+                </a>
+              ))}
+            </div>
+          </nav>
+          <section id="overview">
+            <p className="eyebrow">Understand the service</p>
+            <h2>{title}: a detailed guide</h2>
+            {guide.overview.map((text) => (
+              <p key={text}>{text}</p>
             ))}
-          </ul>
-          <h2>Typical applications</h2>
-          <div className="pill-list">
-            {c.applications.map((a) => (
-              <span key={a}>{a}</span>
+          </section>
+          <section id="how-it-works">
+            <h2>How it works</h2>
+            <p>{guide.mechanism}</p>
+          </section>
+          <section id="options">
+            <h2>Choosing the right configuration</h2>
+            <div className="guide-grid">
+              {guide.options.map((item) => (
+                <div className="guide-card" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section id="applications">
+            <h2>Where it can be used</h2>
+            {guide.applications.map((item) => (
+              <div key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
             ))}
-          </div>
-          <h2>Planning your requirement</h2>
-          <p>
-            Share the opening dimensions, site location, preferred operation and
-            any finish or design references. A site assessment may be needed
-            before confirming the scope and quotation.
-          </p>
+          </section>
+          <section id="process">
+            <h2>From your enquiry to the finished work</h2>
+            <ol className="guide-steps">
+              {guide.workflow.map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section id="installation">
+            <h2>Site planning and installation</h2>
+            <ul className="guide-list">
+              {guide.checks.map((text) => (
+                <li key={text}>{text}</li>
+              ))}
+            </ul>
+            {guide.installation.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </section>
+          <section id="care">
+            <h2>Everyday use and care</h2>
+            {guide.care.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </section>
+          <section id="quotation">
+            <h2>Planning your quotation</h2>
+            <p>
+              We price the agreed requirement after reviewing the dimensions,
+              specification and site conditions. Share the details below so we
+              can discuss a scope that fits your space.
+            </p>
+            <div className="guide-grid">
+              <div className="guide-card">
+                <h3>What influences the cost</h3>
+                <ul className="guide-list">
+                  {guide.quoteFactors.map((text) => (
+                    <li key={text}>{text}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="guide-card">
+                <h3>What to send us</h3>
+                <ul className="guide-list">
+                  {guide.prepare.map((text) => (
+                    <li key={text}>{text}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+          <section id="faq">
+            <h2>Frequently asked questions</h2>
+            <div className="service-faq">
+              {guide.faqs.map((item) => (
+                <details key={item.question}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
           <Link
             className="button primary"
             href={"/contact?service=" + encodeURIComponent(title) + "#enquiry"}
@@ -97,7 +188,7 @@ export default async function Service({
             Enquire About {title}
           </Link>
         </article>
-        <aside>
+        <aside className="service-related">
           <h2>Explore this range</h2>
           {c.products.map((t) => (
             <Link

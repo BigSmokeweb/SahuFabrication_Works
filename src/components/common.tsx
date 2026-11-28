@@ -92,7 +92,11 @@ export function CTA() {
     </section>
   );
 }
-export function ServiceCards({ limit = 6 }: { limit?: number }) {
+export function ServiceCards({
+  limit = categories.length,
+}: {
+  limit?: number;
+}) {
   return (
     <div className="service-grid">
       {categories.slice(0, limit).map((c) => (

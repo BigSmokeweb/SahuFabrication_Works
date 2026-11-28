@@ -1665,6 +1665,140 @@ footer .brand strong {
     transform: none;
   }
 }
+.service-guide {
+  min-width: 0;
+}
+.service-guide > section {
+  margin-top: 3.5rem;
+  scroll-margin-top: 150px;
+}
+.service-guide h2 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.service-guide h3 {
+  font-size: 1.12rem;
+  line-height: 1.4;
+  margin: 1.4rem 0 0.55rem;
+}
+.service-guide p,
+.service-guide li {
+  line-height: 1.8;
+}
+.service-guide .eyebrow {
+  color: var(--brand-red);
+  margin-bottom: 0.75rem;
+}
+.guide-index {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--platinum);
+}
+.guide-index strong {
+  display: block;
+  margin-bottom: 0.8rem;
+}
+.guide-index > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+.guide-index a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: var(--brand-red);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.guide-card {
+  padding: 1.5rem;
+  background: var(--platinum);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.guide-card h3 {
+  margin-top: 0;
+}
+.guide-card p:last-child {
+  margin-bottom: 0;
+}
+.guide-list {
+  padding-left: 1.25rem;
+}
+.guide-list li {
+  padding-left: 0.25rem;
+  margin-bottom: 0.7rem;
+}
+.guide-list li::marker {
+  color: var(--brand-red);
+}
+.guide-steps {
+  list-style: none;
+  counter-reset: guide-step;
+  padding: 0;
+}
+.guide-steps li {
+  position: relative;
+  padding: 0 0 1.2rem 3.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.guide-steps li::before {
+  counter-increment: guide-step;
+  content: counter(guide-step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--brand-red);
+}
+.service-faq details {
+  border-bottom: 1px solid var(--line);
+}
+.service-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 1.25rem 0.25rem;
+}
+.service-faq summary::marker {
+  color: var(--brand-red);
+}
+.service-faq details p {
+  padding: 0 0.25rem 0.75rem;
+}
+.service-guide > .button {
+  margin-top: 2rem;
+  white-space: normal;
+}
+@media (min-width: 1001px) {
+  .detail-layout .service-related {
+    position: sticky;
+    top: 140px;
+    align-self: start;
+    max-height: calc(100dvh - 160px);
+    overflow-y: auto;
+  }
+}
+@media (max-width: 700px) {
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+  .guide-card,
+  .guide-index {
+    padding: 1.2rem;
+  }
+  .service-guide > section {
+    margin-top: 2.5rem;
+  }
+}
 .filters button,
 .gallery-item {
   border-radius: 10px;

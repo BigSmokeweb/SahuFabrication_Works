@@ -1,6 +1,38 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { categories, services } from "../../src/lib/services";
+test("detailed service guide supports navigation, keyboard FAQs and a selected enquiry", async ({
+  page,
+}) => {
+  await page.goto("/services/motorised-rolling-shutters");
+  await page
+    .getByRole("navigation", { name: "On this page" })
+    .getByRole("link", { name: "FAQs", exact: true })
+    .click();
+  await expect(page).toHaveURL(/#faq$/);
+  const question = page.getByText("Will the shutter work during a power cut?", {
+    exact: true,
+  });
+  await question.focus();
+  await page.keyboard.press("Enter");
+  await expect(question.locator("..")).toHaveAttribute("open", "");
+  await expect(page.locator(".guide-steps > li")).toHaveCount(6);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  await page
+    .getByRole("link", {
+      name: "Enquire About Motorised rolling shutters",
+      exact: true,
+    })
+    .click();
+  await expect(page.locator('select[name="service"]')).toHaveValue(
+    "Motorised rolling shutters",
+  );
+});
 test("main pages and all service detail routes load", async ({ page }) => {
   test.setTimeout(90000);
   for (const path of [
@@ -157,7 +189,14 @@ test("responsive widths have no horizontal overflow and menu works", async ({
   ).toBeVisible();
 });
 test("representative pages pass axe WCAG AA checks", async ({ page }) => {
-  for (const path of ["/", "/services", "/contact", "/gallery"]) {
+  for (const path of [
+    "/",
+    "/services",
+    "/services/motorised-rolling-shutters",
+    "/services/site-safety-fittings",
+    "/contact",
+    "/gallery",
+  ]) {
     await page.goto(path);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

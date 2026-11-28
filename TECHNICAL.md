@@ -27,7 +27,7 @@ npm run start
 ## Pages and features
 
 - Home with an accessible manual slider, company introduction, service categories and enquiry CTAs.
-- About, products/services, 27 distinct category/product detail URLs, gallery with filters and keyboard-accessible image dialog, contact, privacy and 404.
+- About, products/services, 35 distinct category/product detail URLs, gallery with filters and keyboard-accessible image dialog, contact, privacy and 404.
 - Responsive navigation, skip link, focus indicators, reduced-motion support and original product visuals.
 - React Hook Form and Zod enquiry validation; matching server validation, request-size limits, same-origin checks, honeypot, shared Upstash rate limits, Resend plain-text email and idempotency keys.
 - Copy-enquiry fallback; no draft or customer data stored in browser storage.
@@ -41,7 +41,7 @@ Next.js 16.4.6, React 19.3.1, strict TypeScript, Tailwind CSS, Lucide, React Hoo
 
 Edit `src/lib/business.ts`. The owner confirmed the workshop is beside New Lucky Auto Parts, near Riddhi Siddhi Complex, Apartment, Louis Wadi, Thane West, Thane, Maharashtra 400604, India. The owner supplied the Sahu Fabrication Works Google Maps listing (https://maps.app.goo.gl/JN7yfYjikLEkuGYd8). The embedded map and directions target its exact Google feature ID, 0x3be7b96440bfed79:0x34ea90195f1d1ef, at 19.1974905, 72.9621853. Directions omit a fixed origin so visitors can choose their own starting point in Google Maps. Phone numbers and the 1970 establishment date remain **unverified** and excluded. Call and WhatsApp links remain disabled.
 
-All 22 supplied services are represented across six categories. Stainless steel grades, certifications, statistics, reviews and guarantees are intentionally absent until verified.
+All 29 supplied services are represented across seven categories. Detailed guides cover operation, configuration, applications, the six-stage enquiry-to-installation process, site considerations, care, quotation factors and FAQs. Individual products have specific explanations in `src/lib/service-guides.ts`. Stainless steel grades, certifications, statistics, reviews and guarantees are intentionally absent until verified.
 
 ## Checks
 

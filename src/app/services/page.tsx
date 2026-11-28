@@ -6,7 +6,7 @@ import { CTA, PageHeading } from "@/components/common";
 export const metadata: Metadata = {
   title: "Products & Services",
   description:
-    "Rolling shutters, safety doors, sliding gates, aluminium windows, sheds and general fabrication for customers in Thane West.",
+    "Detailed guides to rolling shutters, gates, grilles, aluminium windows, sheds, fabrication and site-safety fittings in Thane West.",
 };
 export default function Services() {
   return (
@@ -14,7 +14,7 @@ export default function Services() {
       <PageHeading
         eyebrow="Products & Services"
         title="The right solution starts here."
-        description="Explore our range of shutters, gates, aluminium work and fabrication. Materials, dimensions and finishes are discussed for each requirement."
+        description="Explore our shutters, gates, grilles, aluminium work, fabrication and site-safety fittings. Open a service for detailed guidance on options, installation, care and planning your enquiry."
       />
       <section className="section wrap">
         {categories.map((c) => (

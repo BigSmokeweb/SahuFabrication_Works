@@ -15,11 +15,12 @@ We discuss each project in relation to its dimensions, intended use and site con
 ## Products and services
 
 - **Rolling shutters:** manual, gear-operated and motorised options, including steel, aluminium, polycarbonate, perforated and powder-coated shutters.
-- **Gates & safety doors:** fabricated gates, MS gates, safety doors and manual or motorised sliding gates.
+- **Gates, grilles & safety doors:** fabricated gates, MS gates and grilles, safety doors and manual or motorised sliding gates.
 - **Aluminium work:** sliding windows, aluminium fabrication and window installation.
 - **Sheds & awnings:** car parking sheds and outdoor covers planned around the available space.
 - **Custom fabrication:** general metalwork and construction-related fabrication based on your requirements.
 - **PVC fittings:** divider and corner profiles for joining and finishing work.
+- **Site safety & traffic fittings:** speed breaker fitting, plastic foldable expandable barriers, plastic road barricades and flexible traffic delineator posts.
 
 ## Our approach
 

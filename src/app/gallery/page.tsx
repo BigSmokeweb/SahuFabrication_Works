@@ -16,7 +16,7 @@ export default function GalleryPage() {
       />
       <section className="section wrap">
         <p className="notice">
-          AI-generated product visuals for illustration. Verified project
+          Product illustrations and AI-generated visuals. Verified project
           photography is awaiting owner approval.
         </p>
         <Gallery />
