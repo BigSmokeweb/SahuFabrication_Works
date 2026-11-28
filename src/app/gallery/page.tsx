@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CTA } from "@/components/common";
-import { Gallery } from "@/components/gallery";
 import { WorkshopGallery } from "@/components/workshop-gallery";
 import { PhotoCollection } from "@/components/photo-collection";
 export const metadata: Metadata = {
@@ -15,12 +15,15 @@ export default function GalleryPage() {
         <h1 className="content-title">Some of our work.</h1>
         <PhotoCollection />
         <WorkshopGallery />
-        <h2 className="product-gallery-heading">Explore our product range.</h2>
-        <p className="notice">
-          The product range below uses illustrations and AI-generated visuals.
-          These are separate from the real workshop photographs above.
-        </p>
-        <Gallery />
+        <div className="work-next-step">
+          <div>
+            <p className="eyebrow">SOMETHING IN MIND?</p>
+            <h2>Find the right fit for your space.</h2>
+          </div>
+          <Link className="button" href="/services">
+            Explore products &amp; services <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
       </section>
       <CTA />
     </>

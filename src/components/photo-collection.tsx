@@ -2,23 +2,23 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, X } from "lucide-react";
-import { galleryPhotos } from "@/lib/gallery-photos";
-import {
-  GalleryNameEditor,
-  useGalleryNameDraft,
-} from "@/components/gallery-name-editor";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { galleryCategories, galleryPhotos } from "@/lib/gallery-photos";
+
+type WorkFilter = "all" | (typeof galleryCategories)[number]["id"];
 
 export function PhotoCollection() {
-  const [editing, setEditing] = useState(false);
-  const { names, rename, storageUnavailable } = useGalleryNameDraft();
-  const titleFor = (photo: (typeof galleryPhotos)[number]) =>
-    names[photo.id]?.trim() || photo.title;
+  const [filter, setFilter] = useState<WorkFilter>("all");
   const [selected, setSelected] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
+  const visiblePhotos = galleryPhotos.filter(
+    (photo) => filter === "all" || photo.category === filter,
+  );
+  const active = selected === null ? null : visiblePhotos[selected];
   const isOpen = selected !== null;
-  const active = selected === null ? null : galleryPhotos[selected];
+  const categoryTitle = (category: string) =>
+    galleryCategories.find((item) => item.id === category)?.title;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -40,7 +40,7 @@ export function PhotoCollection() {
     setSelected((current) =>
       current === null
         ? null
-        : (current + direction + galleryPhotos.length) % galleryPhotos.length,
+        : (current + direction + visiblePhotos.length) % visiblePhotos.length,
     );
   }
 
@@ -49,58 +49,81 @@ export function PhotoCollection() {
       className="photo-collection"
       aria-labelledby="photo-collection-title"
     >
-      <p className="eyebrow">OUR WORK</p>
-      <h2 id="photo-collection-title">Fabrication in practice.</h2>
-      <p>
-        A selection of work we’ve done at Sahu Fabrication Works. Select any
-        photograph for a closer look.
-      </p>
-      <GalleryNameEditor
-        editing={editing}
-        onToggle={() => setEditing((value) => !value)}
-        names={names}
-        storageUnavailable={storageUnavailable}
-      />
-      <div className="photo-collection-grid">
-        {galleryPhotos.map((photo, index) => (
-          <div className="collection-entry" key={photo.id}>
+      <div className="work-introduction">
+        <div>
+          <p className="eyebrow">CRAFTED FOR REAL SPACES</p>
+          <h2 id="photo-collection-title">
+            Made to measure.
+            <br />
+            <span>Made for everyday life.</span>
+          </h2>
+        </div>
+        <p>
+          From shopfront shutters to entrance gates and shaded spaces. Explore a
+          selection of our fabrication work, including installation and workshop
+          details.
+        </p>
+      </div>
+      <div className="work-filter-bar">
+        <div
+          className="work-filters"
+          role="group"
+          aria-label="Filter work photographs"
+        >
+          <button
+            type="button"
+            aria-pressed={filter === "all"}
+            onClick={() => setFilter("all")}
+          >
+            All work
+          </button>
+          {galleryCategories.map((category) => (
             <button
-              className="collection-photo"
-              aria-label={`Open ${titleFor(photo)}`}
-              onClick={(event) => {
-                trigger.current = event.currentTarget;
-                setSelected(index);
-              }}
+              type="button"
+              key={category.id}
+              aria-pressed={filter === category.id}
+              onClick={() => setFilter(category.id)}
             >
+              {category.title}
+            </button>
+          ))}
+        </div>
+        <p className="work-result-count" role="status">
+          {visiblePhotos.length} photographs
+        </p>
+      </div>
+      <div className="photo-collection-grid">
+        {visiblePhotos.map((photo, index) => (
+          <button
+            type="button"
+            key={photo.id}
+            className="collection-photo"
+            data-category={photo.category}
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              trigger.current = event.currentTarget;
+              setSelected(index);
+            }}
+          >
+            <span className="work-image">
               <Image
                 src={photo.src}
-                alt={titleFor(photo)}
+                alt=""
                 width={photo.width}
                 height={photo.height}
                 sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"
               />
-              <span>
-                {titleFor(photo)}
-                <span aria-hidden="true">↗</span>
+              <span className="work-image-open" aria-hidden="true">
+                <ArrowUpRight size={20} />
               </span>
-            </button>
-            {editing && (
-              <div className="gallery-name-field">
-                <label htmlFor={`photo-name-${photo.id}`}>
-                  Photo {photo.id} name
-                </label>
-                <input
-                  id={`photo-name-${photo.id}`}
-                  type="text"
-                  maxLength={100}
-                  value={names[photo.id] ?? ""}
-                  placeholder="e.g. Motorised rolling shutter"
-                  autoComplete="off"
-                  onChange={(event) => rename(photo.id, event.target.value)}
-                />
-              </div>
-            )}
-          </div>
+            </span>
+            <span className="work-caption">
+              <span className="work-category">
+                {categoryTitle(photo.category)}
+              </span>
+              <span className="work-title">{photo.title}</span>
+            </span>
+          </button>
         ))}
       </div>
       <dialog
@@ -128,6 +151,7 @@ export function PhotoCollection() {
         {active && (
           <div className="lightbox-content">
             <button
+              type="button"
               className="lightbox-close"
               aria-label="Close photo"
               onClick={close}
@@ -136,31 +160,37 @@ export function PhotoCollection() {
             </button>
             <Image
               src={active.src}
-              alt={`${titleFor(active)}, full view`}
+              alt={`${active.title}, full view`}
               width={active.width}
               height={active.height}
-              sizes="(max-width: 820px) 100vw, 820px"
+              sizes="(max-width: 1000px) 100vw, 1000px"
+              loading="eager"
             />
             <div className="collection-controls">
               <button
-                className="button"
+                type="button"
+                className="work-viewer-arrow"
                 aria-label="Previous photo"
                 onClick={() => move(-1)}
               >
-                <ArrowLeft size={18} />
+                <ArrowLeft size={20} />
               </button>
               <div aria-live="polite">
-                <h3 id="collection-photo-title">{titleFor(active)}</h3>
+                <p className="work-category">
+                  {categoryTitle(active.category)}
+                </p>
+                <h3 id="collection-photo-title">{active.title}</h3>
                 <p>
-                  {selected! + 1} / {galleryPhotos.length}
+                  {selected! + 1} / {visiblePhotos.length}
                 </p>
               </div>
               <button
-                className="button"
+                type="button"
+                className="work-viewer-arrow"
                 aria-label="Next photo"
                 onClick={() => move(1)}
               >
-                <ArrowRight size={18} />
+                <ArrowRight size={20} />
               </button>
             </div>
           </div>

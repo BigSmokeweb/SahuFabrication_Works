@@ -156,7 +156,7 @@ test("main pages and all service detail routes load", async ({ page }) => {
     }
   }
 });
-test("slider and gallery filter/lightbox work with keyboard", async ({
+test("slider and work gallery filter support keyboard browsing", async ({
   page,
 }) => {
   await page.goto("/");
@@ -165,85 +165,68 @@ test("slider and gallery filter/lightbox work with keyboard", async ({
     "Make an entrance",
   );
   await page.goto("/gallery");
-  await page
+  const filters = page.getByRole("group", { name: "Filter work photographs" });
+  await filters
     .getByRole("button", { name: "Gates & Safety Doors", exact: true })
-    .first()
     .click();
-  await expect(page.locator(".gallery-item")).toHaveCount(1);
-  await page.locator(".gallery-item").click();
+  await expect(
+    filters.getByRole("button", { name: "Gates & Safety Doors", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  expect(await page.locator(".collection-photo").count()).toBeGreaterThan(0);
+  expect(
+    await page
+      .locator(".collection-photo")
+      .evaluateAll((nodes) =>
+        nodes.every((node) => node.getAttribute("data-category") === "gates"),
+      ),
+  ).toBe(true);
+  const firstPhoto = page.locator(".collection-photo").first();
+  await firstPhoto.click();
   await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    page.getByRole("dialog").getByText("2 / 12", { exact: true }),
+  ).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).not.toBeVisible();
-  await expect(page.locator(".gallery-item")).toBeFocused();
+  await expect(firstPhoto).toBeFocused();
+  await filters.getByRole("button", { name: "All work", exact: true }).click();
+  await expect(page.locator(".collection-photo")).toHaveCount(38);
 });
-test("photo collection supports browsing and restores focus after closing", async ({
+test("final gallery has named photos and no editing controls or removal markers", async ({
   page,
 }) => {
   await page.goto("/gallery");
+  await expect(
+    page.getByRole("button", { name: "Edit photo names", exact: true }),
+  ).toHaveCount(0);
+  await expect(page.locator(".gallery-name-field")).toHaveCount(0);
+  const names = await page.locator(".work-title").allTextContents();
+  expect(
+    names.every(
+      (name) => name && !/^(?:Photo \d+|XX|DELIT|DELETE)$/i.test(name),
+    ),
+  ).toBe(true);
   const firstPhoto = page.getByRole("button", {
-    name: "Open Photo 01",
-    exact: true,
+    name: /Motorised Garage Shutter/,
   });
   await firstPhoto.click();
-  const preview = page.getByRole("dialog", { name: "Photo 01", exact: true });
-  await expect(preview).toBeVisible();
-  await preview.getByRole("button", { name: "Next photo" }).click();
   await expect(
-    page.getByRole("dialog", { name: "Photo 03", exact: true }),
+    page.getByRole("dialog", { name: "Motorised Garage Shutter", exact: true }),
   ).toBeVisible();
-  await page.keyboard.press("ArrowLeft");
-  await expect(preview).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    page.getByRole("dialog", { name: "Motorised Sliding Gate", exact: true }),
+  ).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(preview).not.toBeVisible();
   await expect(firstPhoto).toBeFocused();
-});
-test("gallery name drafts survive reloads and export the correct photo mapping", async ({
-  page,
-}) => {
-  await page.goto("/gallery");
-  await page
-    .getByRole("button", { name: "Edit photo names", exact: true })
-    .click();
-  await page
-    .getByRole("textbox", { name: "Photo 01 name", exact: true })
-    .fill("Motorised steel shutter");
-  await page.reload();
-  await expect(
-    page.getByRole("button", {
-      name: "Open Motorised steel shutter",
-      exact: true,
-    }),
-  ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Edit photo names", exact: true })
-    .click();
-  await expect(
-    page.getByRole("textbox", { name: "Photo 01 name", exact: true }),
-  ).toHaveValue("Motorised steel shutter");
-  await page.getByRole("button", { name: "Done editing", exact: true }).click();
-  await expect(
-    page.getByRole("textbox", { name: "Photo 01 name", exact: true }),
-  ).toHaveCount(0);
-  const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Export names", exact: true }).click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("sahu-gallery-photo-names.json");
-  const stream = await download.createReadStream();
-  const chunks: Buffer[] = [];
-  for await (const chunk of stream) chunks.push(Buffer.from(chunk));
-  const payload = JSON.parse(Buffer.concat(chunks).toString());
-  expect(
-    payload.photos.find((photo: { id: string }) => photo.id === "01"),
-  ).toMatchObject({
-    name: "Motorised steel shutter",
-    src: "/images/gallery/photo-01.webp",
-  });
-  await page
-    .getByRole("button", { name: "Open Motorised steel shutter", exact: true })
-    .click();
-  await expect(
-    page.getByRole("dialog", { name: "Motorised steel shutter", exact: true }),
-  ).toBeVisible();
+  for (const width of [320, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
 });
 test("form validation and unavailable delivery are explicit", async ({
   page,

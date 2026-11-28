@@ -29,7 +29,7 @@ npm run start
 ## Pages and features
 
 - Home with an accessible manual slider, company introduction, service categories and enquiry CTAs.
-- About, products/services, 35 distinct category/product detail URLs, gallery with filters and keyboard-accessible image dialog, contact, privacy and 404.
+- About, products/services, 35 distinct category/product detail URLs, gallery with five work categories and keyboard-accessible image dialog, contact, privacy and 404.
 - Service landing pages open directly with the product image, title and explanation, followed by configuration cards, quotation guidance, six workflow cards, applications, keyboard-accessible guide tabs, FAQs and related products. Enquiry links open the contact page with the service preselected. Detailed content is server rendered; inactive guide panels remain in the HTML.
 - Rounded responsive navigation with a searchable services mega menu, seven category selectors, direct product links, keyboard dismissal and outside-click closing. Search filters the local service catalogue without sending queries to a third party.
 - Skip link, focus indicators, reduced-motion support and original product visuals.
@@ -41,9 +41,9 @@ npm run start
 
 Next.js 16.4.6, React 19.3.1, strict TypeScript, Tailwind CSS, Lucide, React Hook Form, Zod, Resend and Upstash. CSS handles transitions and accessibility preferences. Pointer Events and a small interruptible spring provide hero-swipe feedback without an additional animation runtime. Content pages use server rendering so each response can have a fresh CSP nonce. No database, accounts, analytics, uploads or admin system.
 
-## Temporary gallery naming
+## Final gallery
 
-Temporary gallery naming controls store only draft photo names in this browser's localStorage (`sahu-gallery-photo-names-v1`). They do not update the server or publish names. Export names downloads `sahu-gallery-photo-names.json`, containing stable photo IDs, current image paths and chosen names. Apply the owner's exported names to `src/lib/gallery-photos.ts` when finalising; then remove `GalleryNameEditor`, `useGalleryNameDraft`, the inputs, related styling and draft-specific tests. Categories and final typography will be added after naming. Browser storage failure leaves the current draft in memory with an export reminder.
+The owner-reviewed names are now stored directly in `src/lib/gallery-photos.ts`, with corrected spelling and five work categories. The final gallery has 38 work photographs, category filters and a keyboard-accessible viewer that follows the active category. Editing inputs, localStorage draft reads, export controls and the temporary editor component have been removed. The owner export and 14 images marked DELIT or XX are archived locally at `E:\Sahu\Sahu-Local-Archive\gallery-owner-removed`. IDs remain stable for maintenance; generic photo-number labels are not displayed. Product concept illustrations stay on the service pages, while the gallery contains work and shop photographs.
 
 ## Camera label cleanup
 
@@ -55,11 +55,11 @@ The same editing prompt was used for all seven images:
 
 ## Workshop photographs
 
-The gallery contains 52 selected work photographs, with optimized WebP copies in `public/images/gallery/`. Stable photo identifiers and original filename mappings are in `src/lib/gallery-photos.ts`; names await the owner's annotations. Existing identifiers stay unchanged when images are removed; the latest additions are Photos 44–71. Two exact duplicate originals were deleted after hash verification. Nineteen repetitive, blurry or unsuitable images were removed from the active gallery and moved with their originals to `E:\Sahu\Sahu-Local-Archive\gallery-not-used`. The local `Images/` folder now contains the 24 retained originals and stays excluded from Git. The full-image viewer supports previous/next controls, arrow keys, Escape and focus restoration.
+Gallery asset paths, dimensions, final titles and categories are maintained in `src/lib/gallery-photos.ts`. Original files remain in the ignored `Images/` and `New/` folders. Removed gallery assets have local archive copies and are no longer shipped with the website.
 
 An owner-authorized WhatsApp photo batch marked Today, 28 November 2026 at 10:31 pm, contained 67 images and 10 videos. Only the 67 images were saved to `New/2026-11-28/`; 28 selected work photographs were added as Photos 44–71. Exact duplicates, personal notes, adverts and reference screenshots were excluded from the public gallery. Downloaded originals remain local and `New/` is excluded from Git.
 
-The three files in `public/images/workshop/` were sourced from the owner-supplied [Google Maps listing](https://maps.app.goo.gl/JN7yfYjikLEkuGYd8), where they are attributed to Sahu Fabrication Works and dated November 2026. Added at the owner's request on 28 November 2026. Images were converted to WebP without altering their content; the website uses responsive crops. The original dimensions are 1448×1086 (frontage) and 1086×1448 (side and interior). Frontage photo ID: `CIABIhAd6ZZ9GUdbBdBTIMyXRHm2`; side photo ID: `CIABIhBi03ts6Vl1UKYvmddF-Zn0`; interior photo ID: `CIABIhDADOFlO0MukzRXl_eRclfM`. Shop photos are shown on Home, About, Gallery and Contact. Product concept images remain identified separately in the gallery.
+The three files in `public/images/workshop/` were sourced from the owner-supplied [Google Maps listing](https://maps.app.goo.gl/JN7yfYjikLEkuGYd8), where they are attributed to Sahu Fabrication Works and dated November 2026. Added at the owner's request on 28 November 2026. Images were converted to WebP without altering their content; the website uses responsive crops. The original dimensions are 1448×1086 (frontage) and 1086×1448 (side and interior). Frontage photo ID: `CIABIhAd6ZZ9GUdbBdBTIMyXRHm2`; side photo ID: `CIABIhBi03ts6Vl1UKYvmddF-Zn0`; interior photo ID: `CIABIhDADOFlO0MukzRXl_eRclfM`. Shop photos are shown on Home, About, Gallery and Contact. Product concept images remain on the products/services pages.
 
 ## Business configuration
 
