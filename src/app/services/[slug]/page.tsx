@@ -51,6 +51,13 @@ export default async function Service({
         eyebrow="Products & Services"
         title={title}
         description={c.short}
+        breadcrumbs={[
+          { label: "Products & Services", href: "/services" },
+          ...(slug !== c.slug
+            ? [{ label: c.title, href: `/services/${c.slug}` }]
+            : []),
+          { label: title },
+        ]}
       />
       <section className="section wrap detail-layout">
         <article className="service-guide">

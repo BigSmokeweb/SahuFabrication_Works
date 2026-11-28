@@ -805,28 +805,75 @@ footer .brand strong {
   color: var(--slate);
 }
 .page-heading {
-  background: var(--platinum);
-  padding: 32px 0 65px;
-  border-bottom: 1px solid var(--alabaster);
+  background: linear-gradient(110deg, var(--platinum), #fcfbfa);
+  padding: 18px 0 38px;
+  border-bottom: 1px solid var(--line);
+}
+.page-heading + .section {
+  padding-top: 56px;
 }
 .breadcrumb {
-  display: flex;
-  gap: 12px;
   color: var(--iron);
   font-size: 12px;
-  margin-bottom: 38px;
+  margin-bottom: 24px;
+}
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  line-height: 1.5;
+}
+.breadcrumb li > svg {
+  flex-shrink: 0;
+  color: var(--gray);
+}
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 10px;
+}
+.breadcrumb a:hover {
+  color: var(--brand-red);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.breadcrumb [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  padding-block: 10px;
+}
+.heading-copy {
+  padding-left: 24px;
+  border-left: 3px solid var(--brand-red);
+}
+.heading-copy p {
+  max-width: 70ch;
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
+  text-wrap: pretty;
 }
 .page-heading h1 {
-  font-size: clamp(36px, 4vw, 56px);
+  font-size: clamp(30px, 3.5vw, 48px);
   font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
   max-width: 900px;
-}
-.page-heading > .wrap > p:last-child:not(.eyebrow) {
-  max-width: 660px;
-  margin-top: 22px;
-}
-.page-heading .eyebrow {
-  font-size: 11px;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .category-block {
   padding-block: 65px;
@@ -1554,16 +1601,31 @@ footer .brand strong {
     padding-top: 50px;
   }
   .page-heading {
-    padding: 22px 0 45px;
+    padding: 10px 0 28px;
   }
   .breadcrumb {
-    margin-bottom: 28px;
+    margin-bottom: 18px;
+  }
+  .breadcrumb a,
+  .breadcrumb [aria-current="page"] {
+    padding-block: 5px;
+  }
+  .breadcrumb ol,
+  .breadcrumb li {
+    column-gap: 7px;
+  }
+  .page-heading + .section {
+    padding-top: 40px;
   }
   .page-heading h1 {
-    font-size: 38px;
+    font-size: clamp(28px, 7.5vw, 36px);
   }
-  .page-heading > .wrap > p:last-child {
+  .heading-copy {
+    padding-left: 16px;
+  }
+  .heading-copy p {
     font-size: 15px;
+    margin-top: 12px;
   }
   .category-layout,
   .detail-layout,
