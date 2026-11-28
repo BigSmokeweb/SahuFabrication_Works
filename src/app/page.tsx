@@ -8,17 +8,18 @@ export default function Home() {
     <>
       <Hero />
       <section className="section wrap about-section">
-        <div className="about-visual">
+        <div className="about-visual workshop-visual">
           <div className="dot-pattern" />
           <Image
-            src="/images/hero.webp"
-            alt="Steel shutter showing slatted fabrication details"
-            width={760}
-            height={700}
+            src="/images/workshop/workshop-frontage.webp"
+            alt="The real Sahu Fabrication Works workshop frontage in Louis Wadi"
+            width={1448}
+            height={1086}
+            sizes="(max-width: 700px) 100vw, 48vw"
           />
           <div className="visual-caption">
-            <strong>Built around your needs.</strong>
-            <span>METAL. CRAFT. PURPOSE.</span>
+            <strong>Our workshop. Our craft.</strong>
+            <span>LOUIS WADI · THANE WEST</span>
           </div>
         </div>
         <div className="about-copy">

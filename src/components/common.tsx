@@ -49,6 +49,16 @@ export function CTA() {
           </span>
         </div>
         <div className="visit-map">
+          <figure className="visit-workshop-photo">
+            <Image
+              src="/images/workshop/workshop-frontage.webp"
+              alt="The Sahu Fabrication Works frontage to look for when visiting"
+              width={1448}
+              height={1086}
+              sizes="(max-width: 700px) 100vw, 48vw"
+            />
+            <figcaption>Look for our workshop in Louis Wadi.</figcaption>
+          </figure>
           <iframe
             title="Sahu Fabrication Works on Google Maps, Louis Wadi, Thane West"
             src={mapEmbedLink}

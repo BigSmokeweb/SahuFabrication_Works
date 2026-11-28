@@ -39,6 +39,10 @@ npm run start
 
 Next.js 16.4.6, React 19.3.1, strict TypeScript, Tailwind CSS, Lucide, React Hook Form, Zod, Resend and Upstash. CSS handles transitions and accessibility preferences. Pointer Events and a small interruptible spring provide hero-swipe feedback without an additional animation runtime. Content pages use server rendering so each response can have a fresh CSP nonce. No database, accounts, analytics, uploads or admin system.
 
+## Workshop photographs
+
+The three files in `public/images/workshop/` were sourced from the owner-supplied [Google Maps listing](https://maps.app.goo.gl/JN7yfYjikLEkuGYd8), where they are attributed to Sahu Fabrication Works and dated November 2026. Added at the owner's request on 28 November 2026. Images were converted to WebP without altering their content; the website uses responsive crops. The original dimensions are 1448×1086 (frontage) and 1086×1448 (side and interior). Frontage photo ID: `CIABIhAd6ZZ9GUdbBdBTIMyXRHm2`; side photo ID: `CIABIhBi03ts6Vl1UKYvmddF-Zn0`; interior photo ID: `CIABIhDADOFlO0MukzRXl_eRclfM`. Workshop photos are shown on Home, About, Gallery, Contact and the shared workshop/map section. Product concept images remain identified separately in the gallery.
+
 ## Business configuration
 
 Edit `src/lib/business.ts`. The owner confirmed the workshop is beside New Lucky Auto Parts, near Riddhi Siddhi Complex, Apartment, Louis Wadi, Thane West, Thane, Maharashtra 400604, India. The owner supplied the Sahu Fabrication Works Google Maps listing (https://maps.app.goo.gl/JN7yfYjikLEkuGYd8). The embedded map and directions target its exact Google feature ID, 0x3be7b96440bfed79:0x34ea90195f1d1ef, at 19.1974905, 72.9621853. Directions omit a fixed origin so visitors can choose their own starting point in Google Maps. Phone numbers and the 1970 establishment date remain **unverified** and excluded. Call and WhatsApp links remain disabled.

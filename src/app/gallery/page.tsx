@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import { CTA } from "@/components/common";
 import { Gallery } from "@/components/gallery";
+import { WorkshopGallery } from "@/components/workshop-gallery";
 export const metadata: Metadata = {
-  title: "Product & Project Gallery",
+  title: "Workshop & Product Gallery",
   description:
-    "Explore shutter, gate, aluminium window and fabrication product visuals from the Sahu Fabrication Works range.",
+    "See real photographs of our Louis Wadi workshop and explore shutter, gate, aluminium window and fabrication product visuals.",
 };
 export default function GalleryPage() {
   return (
     <>
       <section className="section wrap page-content">
-        <h1 className="content-title">Our product gallery.</h1>
+        <h1 className="content-title">Workshop &amp; product gallery.</h1>
+        <WorkshopGallery />
+        <h2 className="product-gallery-heading">Explore our product range.</h2>
         <p className="notice">
-          Product illustrations and AI-generated visuals. Verified project
-          photography is awaiting owner approval.
+          The product range below uses illustrations and AI-generated visuals.
+          These are separate from the real workshop photographs above.
         </p>
         <Gallery />
       </section>
