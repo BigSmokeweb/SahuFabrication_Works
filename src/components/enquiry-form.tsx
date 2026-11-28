@@ -12,11 +12,9 @@ import {
 export function EnquiryForm({
   service = "",
   enabled = false,
-  compact = false,
 }: {
   service?: string;
   enabled?: boolean;
-  compact?: boolean;
 }) {
   const {
     register,
@@ -111,17 +109,11 @@ export function EnquiryForm({
     </div>
   );
   return (
-    <div
-      className={`form-panel${compact ? " enquiry-compact" : ""}`}
-      id="enquiry"
-    >
-      <h2>
-        {compact ? "Let’s discuss your requirement." : "Tell us what you need."}
-      </h2>
+    <div className="form-panel" id="enquiry">
+      <h2>Tell us what you need.</h2>
       <p>
-        {compact
-          ? `Enquire about ${service.toLowerCase()}. Share your site and what you have in mind.`
-          : "Share a few details about your project and the service you’re looking for."}
+        Share a few details about your project and the service you’re looking
+        for.
       </p>
       {!enabled && (
         <p className="notice">
@@ -134,44 +126,32 @@ export function EnquiryForm({
         <div className="form-grid">
           {field("name", "Your name *")}
           {field("phone", "Phone number *", "tel")}
-          {compact ? (
-            <>
-              <input type="hidden" {...register("email")} />
-              <input type="hidden" {...register("service")} />
-            </>
-          ) : (
-            <>
-              {field("email", "Email address (optional)", "email")}
-              <div className="field">
-                <label htmlFor="service">Required service *</label>
-                <select
-                  {...register("service")}
-                  id="service"
-                  aria-invalid={!!errors.service}
-                  aria-describedby={
-                    errors.service ? "service-error" : undefined
-                  }
-                >
-                  <option value="">Select a service</option>
-                  {serviceOptions.map((s) => (
-                    <option key={s}>{s}</option>
-                  ))}
-                </select>
-                {errors.service && (
-                  <span id="service-error" className="error-text">
-                    {errors.service.message}
-                  </span>
-                )}
-              </div>
-            </>
-          )}
+          {field("email", "Email address (optional)", "email")}
+          <div className="field">
+            <label htmlFor="service">Required service *</label>
+            <select
+              {...register("service")}
+              id="service"
+              aria-invalid={!!errors.service}
+              aria-describedby={errors.service ? "service-error" : undefined}
+            >
+              <option value="">Select a service</option>
+              {serviceOptions.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+            {errors.service && (
+              <span id="service-error" className="error-text">
+                {errors.service.message}
+              </span>
+            )}
+          </div>
           <div className="field full">
             <label htmlFor="message">About your requirement *</label>
             <textarea
               {...register("message")}
               id="message"
               maxLength={2000}
-              rows={compact ? 3 : 5}
               placeholder="Tell us about the opening size, site, preferred material or finish…"
               aria-invalid={!!errors.message}
               aria-describedby={errors.message ? "message-error" : undefined}

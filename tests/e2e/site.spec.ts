@@ -120,36 +120,6 @@ test("detailed service guide supports navigation, keyboard FAQs and a selected e
     "Motorised rolling shutters",
   );
 });
-test("service hero enquiry submits the selected product and preserves details on delivery failure", async ({
-  page,
-}) => {
-  let submitted: Record<string, unknown> | undefined;
-  await page.route("**/api/enquiry", async (route) => {
-    submitted = route.request().postDataJSON();
-    await route.fulfill({
-      status: 503,
-      contentType: "application/json",
-      body: JSON.stringify({
-        message: "Your enquiry has not been sent. Please try again later.",
-      }),
-    });
-  });
-  await page.goto("/services/safety-doors");
-  const form = page.locator("#enquiry");
-  await form.getByLabel("Your name *").fill("Asha Patil");
-  await form.getByLabel("Phone number *").fill("9876543210");
-  await form
-    .getByLabel("About your requirement *")
-    .fill("Need a safety door for my home entrance.");
-  await form.getByRole("checkbox").check();
-  await form.getByRole("button", { name: "Send Enquiry", exact: true }).click();
-  await expect(form.getByRole("status")).toContainText(
-    "Your enquiry has not been sent",
-  );
-  expect(submitted?.service).toBe("Safety doors");
-  expect(submitted?.email).toBe("");
-  await expect(form.getByLabel("Your name *")).toHaveValue("Asha Patil");
-});
 test("main pages and all service detail routes load", async ({ page }) => {
   test.setTimeout(90000);
   for (const path of [
@@ -167,6 +137,11 @@ test("main pages and all service detail routes load", async ({ page }) => {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
     await expect(page.locator("h1")).toBeVisible();
+    if (path.startsWith("/services/")) {
+      await expect(
+        page.locator(".service-hero, .service-section-nav, #enquiry"),
+      ).toHaveCount(0);
+    }
     const images = path.startsWith("/services/")
       ? page.locator(".service-product-visual img")
       : page.locator("img:visible");

@@ -7,8 +7,6 @@ import {
   ArrowRight,
   Check,
   Ruler,
-  Layers,
-  ClipboardCheck,
   MessageSquare,
   ScanLine,
   FileCheck2,
@@ -17,10 +15,8 @@ import {
   CircleCheck,
 } from "lucide-react";
 import { categories, services, findService } from "@/lib/services";
-import { Breadcrumb, CTA } from "@/components/common";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { CTA } from "@/components/common";
 import { ServiceKnowledge } from "@/components/service-knowledge";
-import { isEnquiryDeliveryConfigured } from "@/lib/enquiry-config";
 import { getServiceGuide } from "@/lib/service-guides";
 import "../service-landing.css";
 
@@ -165,88 +161,6 @@ export default async function Service({
   ];
   return (
     <div className="service-landing">
-      <section className="service-hero">
-        <div className="wrap">
-          <Breadcrumb
-            items={[
-              { label: "Products & Services", href: "/services" },
-              ...(slug !== category.slug
-                ? [
-                    {
-                      label: category.title,
-                      href: `/services/${category.slug}`,
-                    },
-                  ]
-                : []),
-              { label: title },
-            ]}
-          />
-          <div className="service-hero-grid">
-            <div className="service-hero-copy">
-              <p className="service-badge">
-                <span />
-                Sahu Fabrication Works · Thane
-              </p>
-              <h1>
-                {title}
-                <span>Built around your space.</span>
-              </h1>
-              <p className="service-hero-intro">
-                {guide.overview[0]
-                  .split(/(?<=\.)\s+/)
-                  .slice(0, 2)
-                  .join(" ")}
-              </p>
-              <div className="service-hero-actions">
-                <a className="button white" href="#options">
-                  Explore your options{" "}
-                  <ArrowRight size={18} aria-hidden="true" />
-                </a>
-                <a className="service-hero-secondary" href="#guide">
-                  Read the detailed guide{" "}
-                  <ArrowUpRight size={17} aria-hidden="true" />
-                </a>
-              </div>
-              <div className="service-hero-notes">
-                <span>
-                  <Ruler size={17} aria-hidden="true" />
-                  Dimensions reviewed
-                </span>
-                <span>
-                  <Layers size={17} aria-hidden="true" />
-                  Material & finish options
-                </span>
-                <span>
-                  <ClipboardCheck size={17} aria-hidden="true" />
-                  Scope agreed with you
-                </span>
-              </div>
-            </div>
-            <EnquiryForm
-              service={title}
-              compact
-              enabled={isEnquiryDeliveryConfigured()}
-            />
-          </div>
-        </div>
-      </section>
-      <nav className="service-section-nav" aria-label="On this page">
-        <div className="wrap">
-          {[
-            ["overview", "Overview"],
-            ["options", "Your options"],
-            ["quotation", "Quotation"],
-            ["process", "Our process"],
-            ["applications", "Applications"],
-            ["guide", "Detailed guide"],
-            ["faq", "FAQs"],
-          ].map(([id, label]) => (
-            <a key={id} href={`#${id}`}>
-              {label}
-            </a>
-          ))}
-        </div>
-      </nav>
       <section id="overview" className="landing-section wrap landing-overview">
         <div className="service-product-visual">
           <Image
@@ -260,11 +174,19 @@ export default async function Service({
           <span className="product-visual-label">{category.title}</span>
         </div>
         <div>
-          <p className="eyebrow">Understand the service</p>
-          <h2>The right fit starts with the details.</h2>
+          <p className="eyebrow">Products &amp; Services</p>
+          <h1>{title}</h1>
           {guide.overview.map((text) => (
             <p key={text}>{text}</p>
           ))}
+          <nav className="overview-links" aria-label="On this page">
+            <a href="#guide">
+              Detailed guide <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <a href="#faq">
+              FAQs <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </nav>
           <p className="service-scope-note">
             Final design, specifications and availability are confirmed for your
             requirement.
