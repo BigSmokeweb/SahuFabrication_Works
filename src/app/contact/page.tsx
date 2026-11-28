@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { isEnquiryDeliveryConfigured } from "@/lib/enquiry-config";
+import { shopVisitNote } from "@/lib/workshop";
 import {
   business,
   directionsLink,
@@ -45,12 +46,16 @@ export default async function Contact({
                 </a>
                 <Image
                   className="contact-workshop-photo"
-                  src="/images/workshop/workshop-frontage.webp"
-                  alt="Sahu Fabrication Works shop frontage beside New Lucky Autoparts"
-                  width={1448}
-                  height={1086}
+                  src="/images/workshop/workshop-interior.webp"
+                  alt="Sahu Fabrication Works main shop with rolling shutters and fabrication machinery"
+                  width={1086}
+                  height={1448}
                   sizes="(max-width: 700px) 100vw, 45vw"
                 />
+                <p>
+                  <strong>Main shop</strong>
+                </p>
+                <p>{shopVisitNote}</p>
               </>
             ) : (
               <p>

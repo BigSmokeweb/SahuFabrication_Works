@@ -1,5 +1,9 @@
 import Image from "next/image";
-import { workshopPhotos, workshopMapsLink } from "@/lib/workshop";
+import {
+  workshopPhotos,
+  workshopMapsLink,
+  shopVisitNote,
+} from "@/lib/workshop";
 
 export function WorkshopGallery() {
   return (
@@ -7,12 +11,13 @@ export function WorkshopGallery() {
       className="workshop-gallery"
       aria-labelledby="workshop-gallery-title"
     >
-      <p className="eyebrow">A look at our shop</p>
-      <h2 id="workshop-gallery-title">Our workshop in Louis Wadi.</h2>
+      <p className="eyebrow">A look at our shops</p>
+      <h2 id="workshop-gallery-title">Our shops in Louis Wadi.</h2>
       <p>
-        Explore the frontage, entrance and working space at Sahu Fabrication
+        See our main shop and two views of our second shop at Sahu Fabrication
         Works.
       </p>
+      <p className="shop-visit-note">{shopVisitNote}</p>
       <div className="workshop-photo-grid">
         {workshopPhotos.map((photo) => (
           <figure key={photo.src}>

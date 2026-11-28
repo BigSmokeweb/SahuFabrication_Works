@@ -11,10 +11,10 @@ export default function Home() {
         <div className="about-visual workshop-visual">
           <div className="dot-pattern" />
           <Image
-            src="/images/workshop/workshop-frontage.webp"
-            alt="The real Sahu Fabrication Works workshop frontage in Louis Wadi"
-            width={1448}
-            height={1086}
+            src="/images/workshop/workshop-interior.webp"
+            alt="Sahu Fabrication Works main shop in Louis Wadi"
+            width={1086}
+            height={1448}
             sizes="(max-width: 700px) 100vw, 48vw"
           />
           <div className="visual-caption">
@@ -69,7 +69,7 @@ export default function Home() {
               View all products & services
             </Link>
           </div>
-          <ServiceCards />
+          <ServiceCards exclude={["pvc-fittings"]} />
         </div>
       </section>
       <section className="section wrap approach">

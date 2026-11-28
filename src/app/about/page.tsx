@@ -13,10 +13,10 @@ export default function About() {
       <section className="section wrap about-section page-content">
         <div className="about-visual workshop-visual">
           <Image
-            src="/images/workshop/workshop-side.webp"
+            src="/images/workshop/workshop-interior.webp"
             width={1086}
             height={1448}
-            alt="Sahu Fabrication Works workshop entrance and frontage in Louis Wadi"
+            alt="Sahu Fabrication Works main shop in Louis Wadi, with rolling shutters and fabrication machinery"
             sizes="(max-width: 700px) 100vw, 48vw"
             priority
           />

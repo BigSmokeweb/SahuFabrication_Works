@@ -3,6 +3,7 @@ import Image from "next/image";
 import { categories } from "@/lib/services";
 import { business, directionsLink, mapEmbedLink } from "@/lib/business";
 import { ArrowUpRight, MapPin } from "lucide-react";
+import { shopVisitNote } from "@/lib/workshop";
 export function CTA() {
   return (
     <section className="cta">
@@ -36,6 +37,7 @@ export function CTA() {
             Find Sahu Fabrication Works on Google Maps. Choose your starting
             point for directions to our workshop.
           </p>
+          <p className="visit-help">{shopVisitNote}</p>
           <span className="visit-arrow" aria-hidden="true">
             <svg className="visit-arrow-wide" viewBox="0 0 320 116">
               <path d="M8 27C92 90 184 95 252 40L237 24L310 10L285 81L272 65C194 121 96 106 8 27Z" />
@@ -49,16 +51,6 @@ export function CTA() {
           </span>
         </div>
         <div className="visit-map">
-          <figure className="visit-workshop-photo">
-            <Image
-              src="/images/workshop/workshop-frontage.webp"
-              alt="The Sahu Fabrication Works frontage to look for when visiting"
-              width={1448}
-              height={1086}
-              sizes="(max-width: 700px) 100vw, 48vw"
-            />
-            <figcaption>Look for our workshop in Louis Wadi.</figcaption>
-          </figure>
           <iframe
             title="Sahu Fabrication Works on Google Maps, Louis Wadi, Thane West"
             src={mapEmbedLink}
@@ -80,33 +72,38 @@ export function CTA() {
 }
 export function ServiceCards({
   limit = categories.length,
+  exclude = [],
 }: {
   limit?: number;
+  exclude?: string[];
 }) {
   return (
     <div className="service-grid">
-      {categories.slice(0, limit).map((c) => (
-        <Link
-          className="service-card"
-          key={c.slug}
-          href={"/services/" + c.slug}
-        >
-          <div className="service-image">
-            <Image
-              src={c.image}
-              alt={c.title}
-              width={1200}
-              height={800}
-              sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
-            />
-          </div>
-          <div className="service-copy">
-            <h3>{c.title}</h3>
-            <p>{c.short}</p>
-            <span className="text-link">Explore {c.title.toLowerCase()}</span>
-          </div>
-        </Link>
-      ))}
+      {categories
+        .filter((c) => !exclude.includes(c.slug))
+        .slice(0, limit)
+        .map((c) => (
+          <Link
+            className="service-card"
+            key={c.slug}
+            href={"/services/" + c.slug}
+          >
+            <div className="service-image">
+              <Image
+                src={c.image}
+                alt={c.title}
+                width={1200}
+                height={800}
+                sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
+              />
+            </div>
+            <div className="service-copy">
+              <h3>{c.title}</h3>
+              <p>{c.short}</p>
+              <span className="text-link">Explore {c.title.toLowerCase()}</span>
+            </div>
+          </Link>
+        ))}
     </div>
   );
 }

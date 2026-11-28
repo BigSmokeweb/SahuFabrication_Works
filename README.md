@@ -38,7 +38,7 @@ Beside **New Lucky Autoparts**, near Riddhi Siddhi Complex, Apartment, Louis Wad
 
 Our workshop has its own Google Maps listing and is beside New Lucky Autoparts. You are welcome to visit and discuss your project, measurements and material preferences in person.
 
-_Workshop photographs show our shop in Louis Wadi. Product illustrations are visual concepts, rather than photographs of completed Sahu projects._
+_Workshop photographs show our main and second shops in Louis Wadi. If either shop is closed, please check the other one. Product illustrations are visual concepts, rather than photographs of completed Sahu projects._
 
 ---
 
