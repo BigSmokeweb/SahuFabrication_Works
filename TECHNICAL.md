@@ -4,11 +4,13 @@ Setup, maintenance and verification notes for the Sahu Fabrication Works website
 
 ## Built in motion
 
-A silent 25-second company motion edit. Its editable HTML, rendering script and license notices are retained in the owner's local project folder.
+A silent 25-second company motion edit. Its editable HTML, rendering script and license notices are retained in `E:\Sahu\Sahu-Local-Archive`, alongside earlier design notes and unused asset drafts. The README preview remains in this repository.
 
 Created with [Bang Motion](https://github.com/bangtutorial/bang-motion), using the company logo and existing product visuals. Product imagery is AI-generated and does not represent completed Sahu projects. The animation uses Barlow Condensed under the SIL Open Font License.
 
 ## Development
+
+The project folder retains the active website, configuration, tests and original `Images/` folder. Historical notes, unused asset drafts and one-off scripts are archived locally at `E:\Sahu\Sahu-Local-Archive` and are not uploaded to GitHub. Generated test reports can be recreated by running the checks below.
 
 Use Node.js 24 LTS and npm. This workspace was also tested with Node.js 26.13.0.
 
