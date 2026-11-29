@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/json-ld";
+import { localBusinessJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry-form";
@@ -23,6 +25,7 @@ export default async function Contact({
   const enabled = isEnquiryDeliveryConfigured();
   return (
     <>
+      <JsonLd data={localBusinessJsonLd()} />
       <section className="section wrap contact-layout page-content">
         <div className="contact-info">
           <p className="eyebrow">GET IN TOUCH</p>

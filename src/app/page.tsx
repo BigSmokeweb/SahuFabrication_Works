@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/json-ld";
+import { localBusinessJsonLd } from "@/lib/structured-data";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Ruler, Layers, Wrench } from "lucide-react";
@@ -6,6 +8,7 @@ import { CTA, ServiceCards } from "@/components/common";
 export default function Home() {
   return (
     <>
+      <JsonLd data={localBusinessJsonLd()} />
       <Hero />
       <section className="section wrap about-section">
         <div className="about-visual workshop-visual">

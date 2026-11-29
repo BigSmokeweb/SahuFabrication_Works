@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/json-ld";
+import { serviceJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -45,10 +47,14 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const page = resolve((await params).slug);
+  const { slug } = await params;
+  const page = resolve(slug);
   return page
     ? {
         title: `${page.title} in Thane`,
+        ...(process.env.SITE_URL
+          ? { alternates: { canonical: `/services/${slug}` } }
+          : {}),
         description: `Explore ${page.title.toLowerCase()} from Sahu Fabrication Works in Thane West. Discuss materials, dimensions, finishes and installation requirements.`,
       }
     : {};
@@ -161,6 +167,7 @@ export default async function Service({
   ];
   return (
     <div className="service-landing">
+      <JsonLd data={serviceJsonLd(title, slug)} />
       <section id="overview" className="landing-section wrap landing-overview">
         <div className="service-product-visual">
           <Image

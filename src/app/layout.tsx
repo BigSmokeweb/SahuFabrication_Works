@@ -5,12 +5,14 @@ import { headers } from "next/headers";
 const origin = process.env.SITE_URL;
 export const metadata: Metadata = {
   title: {
-    default: "Sahu Fabrication Works | Shutters, Gates & Aluminium in Thane",
+    default: "Sahu Fabrication Works | Louis Wadi, Thane West",
     template: "%s | Sahu Fabrication Works",
   },
   description:
     "Explore rolling shutters, fabricated gates, safety doors, aluminium windows and custom fabrication in Thane West. Discuss your requirements with Sahu Fabrication Works.",
-  ...(origin ? { metadataBase: new URL(origin) } : {}),
+  ...(origin
+    ? { metadataBase: new URL(origin), alternates: { canonical: "./" } }
+    : {}),
   robots:
     process.env.VERCEL_ENV === "production"
       ? { index: true, follow: true }
@@ -18,8 +20,22 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sahu Fabrication Works",
     description: "Shutters, gates and aluminium fabrication in Thane West.",
+    ...(origin ? { url: "./" } : {}),
+    siteName: "Sahu Fabrication Works",
+    images: [{
+      url: "/images/hero.webp",
+      width: 1752,
+      height: 897,
+      alt: "Rolling shutter fabrication concept for Sahu Fabrication Works",
+    }],
     type: "website",
     locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sahu Fabrication Works",
+    description: "Shutters, gates and aluminium fabrication in Thane West.",
+    images: ["/images/hero.webp"],
   },
 };
 export default async function RootLayout({
