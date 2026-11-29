@@ -26,3 +26,9 @@ Record the current production deployment ID before promotion. In Vercel, promote
 ## GitHub
 
 The owner maintains this repository on `main` with commits under Milind Sahu. Check Website checks, the secrets scan and CodeQL on each published revision. Enable dependency review/secret scanning/private security reporting and branch rules where supported; those repository settings are not configured by these files. Workflows use read-only permissions except CodeQL security-event upload, and official pinned action revisions. No `pull_request_target` is used.
+
+Enable Vercel Deployment Protection for Preview deployments: `noindex` is not access control.
+
+### Turnstile setup
+
+Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in Vercel for Production and Preview, allow the appropriate hostnames in Cloudflare, and redeploy. The public site key is embedded at build time. Keep the secret server-side. Verify the challenge and actual email delivery on a protected preview before launch; missing configuration leaves delivery unavailable.

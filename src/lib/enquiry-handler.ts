@@ -2,6 +2,7 @@ import { enquirySchema, formatEnquiry, type Enquiry } from "./enquiry-schema";
 type Dependencies = {
   configured: () => boolean;
   allowedOrigin: (origin: string) => boolean;
+  verifyHuman?: (token: string, ip?: string) => Promise<boolean>;
   limit: (request: Request) => Promise<boolean>;
   send: (data: Enquiry, key: string) => Promise<boolean>;
 };
@@ -19,6 +20,8 @@ const response = (status: number, message: string) =>
   );
 export function createEnquiryHandler(deps: Dependencies) {
   return async (request: Request) => {
+    // Origin is a CSRF defence, not authentication. Turnstile and the rate
+    // limiter protect against scripted abuse.
     if (!deps.allowedOrigin(request.headers.get("origin") || ""))
       return response(
         403,
@@ -80,6 +83,20 @@ export function createEnquiryHandler(deps: Dependencies) {
         503,
         "Online enquiry delivery is not available yet. Your enquiry has not been sent. Use “Copy Enquiry” to keep a copy.",
       );
+    if (deps.verifyHuman) {
+      let verified = false;
+      try {
+        const token = data.data.turnstileToken;
+        const ip = request.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim();
+        verified = !!token && await deps.verifyHuman(token, ip);
+      } catch {
+        // Fail closed; never log the token or request details.
+      }
+      if (!verified) {
+        console.error(JSON.stringify({ event: "enquiry_human_check_failed" }));
+        return response(400, "Please complete the security check and try again.");
+      }
+    }
     try {
       if (!(await deps.limit(request)))
         return response(

@@ -12,6 +12,8 @@ const needed = [
   "UPSTASH_REDIS_REST_TOKEN",
   "RATE_LIMIT_SALT",
   "SITE_URL",
+      "TURNSTILE_SECRET_KEY",
+      "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
 ];
 // Compare against the normalised origin so a trailing slash or path in
 // SITE_URL cannot silently break (or loosen) the origin check.
@@ -31,6 +33,26 @@ export const POST = createEnquiryHandler({
       origin === `https://${process.env.VERCEL_URL}` ||
       (process.env.NODE_ENV === "development" &&
         origin === "http://localhost:3000")),
+  async verifyHuman(token, ip) {
+    try {
+      const body = new URLSearchParams({
+        secret: process.env.TURNSTILE_SECRET_KEY!,
+        response: token,
+        ...(ip ? { remoteip: ip } : {}),
+      });
+      const result = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        body,
+        signal: AbortSignal.timeout(3000),
+      });
+      if (!result.ok) return false;
+      const verification: unknown = await result.json();
+      return !!verification && typeof verification === "object" &&
+        "success" in verification && verification.success === true;
+    } catch {
+      return false;
+    }
+  },
   async limit(request) {
     // Vercel overwrites x-vercel-forwarded-for; do not trust arbitrary forwarded headers on other hosts.
     const ip = request.headers

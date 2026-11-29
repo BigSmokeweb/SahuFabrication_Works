@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { JsonLd } from "@/components/json-ld";
 import { localBusinessJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
@@ -22,6 +23,7 @@ export default async function Contact({
   searchParams: Promise<{ service?: string }>;
 }) {
   const { service } = await searchParams;
+  const nonce = (await headers()).get("x-nonce") || undefined;
   const enabled = isEnquiryDeliveryConfigured();
   return (
     <>
@@ -94,7 +96,7 @@ export default async function Contact({
             </p>
           </div>
         </div>
-        <EnquiryForm service={service} enabled={enabled} />
+        <EnquiryForm service={service} enabled={enabled} nonce={nonce} />
       </section>
     </>
   );
