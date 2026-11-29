@@ -6,6 +6,14 @@ export const business = {
   verifiedAddress:
     "Beside New Lucky Autoparts, near Riddhi Siddhi Complex, Apartment, Louis Wadi, Thane West, Thane, Maharashtra 400604, India",
   established: null as number | null,
+  // TODO(owner): fill before launch
+  privacyEmail: null as string | null,
+  // TODO(owner): fill before launch
+  retentionMonths: null as number | null,
+  // TODO(owner): fill before launch
+  legalOwnerName: null as string | null,
+  // TODO(owner): fill before launch
+  gstin: null as string | null,
   siteUrl: process.env.SITE_URL || null,
 };
 // Exact Sahu listing supplied by the owner and verified in Google Maps.
