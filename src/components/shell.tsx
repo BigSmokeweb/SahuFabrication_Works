@@ -352,10 +352,13 @@ export function Footer() {
       </div>
       <div className="wrap footer-bottom">
         <span>
-          © {new Date().getFullYear()} Sahu Fabrication Works. All rights
-          reserved.
+          © {new Date().getFullYear()} {business.legalOwnerName
+            ? `${business.legalOwnerName}, ${business.name}`
+            : business.name}. All rights reserved.
         </span>
+        {business.gstin && <span>GSTIN: {business.gstin}</span>}
         <Link href="/privacy">Privacy Policy</Link>
+        <Link href="/terms">Terms</Link>
       </div>
     </footer>
   );

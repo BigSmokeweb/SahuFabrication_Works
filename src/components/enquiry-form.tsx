@@ -181,7 +181,7 @@ export function EnquiryForm({
           />
           <span>
             I agree to the use of these details to respond to my enquiry, as
-            described in the <Link href="/privacy">Privacy Policy</Link>. *
+            described in the <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms of Use</Link>. *
           </span>
         </label>
         {errors.consent && (
