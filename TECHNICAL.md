@@ -10,7 +10,7 @@ Created with [Bang Motion](https://github.com/bangtutorial/bang-motion), using t
 
 ## Development
 
-The project folder retains the active website, configuration, tests and original `Images/` folder. Historical notes, unused asset drafts and one-off scripts are archived locally at `E:\Sahu\Sahu-Local-Archive` and are not uploaded to GitHub. Generated test reports can be recreated by running the checks below.
+The project folder retains the active website, configuration, tests and the selected `Images/` folder. Historical notes, unused asset drafts and one-off scripts are archived locally at `E:\Sahu\Sahu-Local-Archive` and are not uploaded to GitHub. Generated test reports can be recreated by running the checks below.
 
 Use Node.js 24 LTS and npm. This workspace was also tested with Node.js 26.13.0.
 
@@ -43,11 +43,11 @@ Next.js 16.4.6, React 19.3.1, strict TypeScript, Tailwind CSS, Lucide, React Hoo
 
 ## Final gallery
 
-The owner-reviewed names are now stored directly in `src/lib/gallery-photos.ts`, with corrected spelling and five work categories. The final gallery has 38 work photographs, category filters and a keyboard-accessible viewer that follows the active category. Editing inputs, localStorage draft reads, export controls and the temporary editor component have been removed. The owner export and 14 images marked DELIT or XX are archived locally at `E:\Sahu\Sahu-Local-Archive\gallery-owner-removed`. IDs remain stable for maintenance; generic photo-number labels are not displayed. Product concept illustrations stay on the service pages, while the gallery contains work and shop photographs.
+The owner-reviewed names are now stored directly in `src/lib/gallery-photos.ts`, with corrected spelling and five work categories. The final gallery has 38 work photographs, category filters and a keyboard-accessible viewer that follows the active category. Editing inputs, localStorage draft reads, export controls and the temporary editor component have been removed. The owner export remains archived locally. Rejected and duplicate photo copies were deleted after the final 38 selected photos were verified. IDs remain stable for maintenance; generic photo-number labels are not displayed. Product concept illustrations stay on the service pages, while the gallery contains work and shop photographs.
 
 ## Camera label cleanup
 
-Photos 51, 53, 57, 59, 60, 61 and 62 use edited `photo-<id>-clean.webp` assets in `public/images/gallery/`. The built-in image editing tool removed their Realme camera branding and date/time overlays. Original photographs remain in the local `New/2026-11-28/` folder. New asset filenames ensure the gallery requests the cleaned versions instead of cached originals. No other gallery photographs were replaced.
+Photos 51, 53, 57, 59, 60, 61 and 62 use edited `photo-<id>-clean.webp` assets in `public/images/gallery/`. The built-in image editing tool removed their Realme camera branding and date/time overlays. The named, cleaned versions are retained in the local `Images/` folder. Older camera-stamped copies were removed at the owner's request. New asset filenames ensure the gallery requests the cleaned versions instead of cached originals. No other gallery photographs were replaced.
 
 The same editing prompt was used for all seven images:
 
@@ -55,9 +55,9 @@ The same editing prompt was used for all seven images:
 
 ## Workshop photographs
 
-Gallery asset paths, dimensions, final titles and categories are maintained in `src/lib/gallery-photos.ts`. Original files remain in the ignored `Images/` and `New/` folders. Removed gallery assets have local archive copies and are no longer shipped with the website.
+Gallery asset paths, dimensions, final titles and categories are maintained in `src/lib/gallery-photos.ts`. The ignored `Images/` folder contains exactly 38 selected photos with descriptive filenames: 31 original JPEGs and seven cleaned WebP files. Their paths are recorded in `sourceFile`. Redundant photos in the old image folders and rejected-photo archives have been deleted. Active website assets in `public/images/` remain required by the website.
 
-An owner-authorized WhatsApp photo batch marked Today, 28 November 2026 at 10:31 pm, contained 67 images and 10 videos. Only the 67 images were saved to `New/2026-11-28/`; 28 selected work photographs were added as Photos 44–71. Exact duplicates, personal notes, adverts and reference screenshots were excluded from the public gallery. Downloaded originals remain local and `New/` is excluded from Git.
+An owner-authorized WhatsApp photo batch marked Today, 28 November 2026 at 10:31 pm, contained 67 images and 10 videos. Only the 67 images were saved to `New/2026-11-28/`; 28 selected work photographs were added as Photos 44–71. Exact duplicates, personal notes, adverts and reference screenshots were excluded from the public gallery. After the final storage cleanup, only the selected, descriptively named copies remain in `Images/`.
 
 The three files in `public/images/workshop/` were sourced from the owner-supplied [Google Maps listing](https://maps.app.goo.gl/JN7yfYjikLEkuGYd8), where they are attributed to Sahu Fabrication Works and dated November 2026. Added at the owner's request on 28 November 2026. Images were converted to WebP without altering their content; the website uses responsive crops. The original dimensions are 1448×1086 (frontage) and 1086×1448 (side and interior). Frontage photo ID: `CIABIhAd6ZZ9GUdbBdBTIMyXRHm2`; side photo ID: `CIABIhBi03ts6Vl1UKYvmddF-Zn0`; interior photo ID: `CIABIhDADOFlO0MukzRXl_eRclfM`. Shop photos are shown on Home, About, Gallery and Contact. Product concept images remain on the products/services pages.
 

@@ -28,7 +28,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-60-clean.webp",
     width: 1448,
     height: 1086,
-    sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.36 PM.jpeg",
+    sourceFile: "Images/Motorised Garage Shutter.webp",
     category: "shutters",
   },
   {
@@ -37,7 +37,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-54.webp",
     width: 1280,
     height: 960,
-    sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.32 PM.jpeg",
+    sourceFile: "Images/Motorised Sliding Gate.jpeg",
     category: "gates",
   },
   {
@@ -46,7 +46,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-62-clean.webp",
     width: 1448,
     height: 1086,
-    sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.37 PM.jpeg",
+    sourceFile: "Images/Commercial Awning Installation.webp",
     category: "sheds",
   },
   {
@@ -55,7 +55,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-07.webp",
     width: 1200,
     height: 1600,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.28 PM (1).jpeg",
+    sourceFile: "Images/Steel Staircase Fabrication.jpeg",
     category: "railings",
   },
   {
@@ -64,7 +64,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-01.webp",
     width: 1200,
     height: 1600,
-    sourceFile: "Img.jpeg",
+    sourceFile: "Images/Stainless Steel Safety Door.jpeg",
     category: "gates",
   },
   {
@@ -73,8 +73,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-69.webp",
     width: 1600,
     height: 718,
-    sourceFile:
-      "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.45 PM (2).jpeg",
+    sourceFile: "Images/Metal Parking Shed.jpeg",
     category: "sheds",
   },
   {
@@ -83,7 +82,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-06.webp",
     width: 1200,
     height: 1600,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.27 PM.jpeg",
+    sourceFile: "Images/Rolling Shutter.jpeg",
     category: "shutters",
   },
   {
@@ -92,7 +91,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-10.webp",
     width: 1200,
     height: 1600,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.30 PM.jpeg",
+    sourceFile: "Images/Steel Rolling Shutter.jpeg",
     category: "shutters",
   },
   {
@@ -101,7 +100,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-14.webp",
     width: 1200,
     height: 1600,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.32 PM (2).jpeg",
+    sourceFile: "Images/Safety Door.jpeg",
     category: "gates",
   },
   {
@@ -110,7 +109,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-19.webp",
     width: 1200,
     height: 1600,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.37 PM.jpeg",
+    sourceFile: "Images/Steel Staircase with Railings.jpeg",
     category: "railings",
   },
   {
@@ -119,7 +118,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-22.webp",
     width: 1200,
     height: 1600,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.38 PM.jpeg",
+    sourceFile: "Images/Motorised Rolling Shutter Installation.jpeg",
     category: "shutters",
   },
   {
@@ -128,7 +127,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-23.webp",
     width: 1600,
     height: 1200,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.39 PM (1).jpeg",
+    sourceFile: "Images/Stainless Steel Collapsible Gate.jpeg",
     category: "gates",
   },
   {
@@ -137,7 +136,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-24.webp",
     width: 1600,
     height: 1200,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.39 PM (2).jpeg",
+    sourceFile: "Images/MS Collapsible Gate Fabrication.jpeg",
     category: "gates",
   },
   {
@@ -146,7 +145,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-29.webp",
     width: 1600,
     height: 1200,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.45 PM (1).jpeg",
+    sourceFile: "Images/Rolling Shutter Installation.jpeg",
     category: "shutters",
   },
   {
@@ -155,7 +154,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-30.webp",
     width: 1600,
     height: 1200,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.45 PM.jpeg",
+    sourceFile: "Images/Safety Door Ventilation Detail.jpeg",
     category: "gates",
   },
   {
@@ -164,7 +163,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-31.webp",
     width: 720,
     height: 862,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.46 PM (1).jpeg",
+    sourceFile: "Images/Stainless Steel Entrance Gate.jpeg",
     category: "gates",
   },
   {
@@ -173,7 +172,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-33.webp",
     width: 720,
     height: 520,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.47 PM (1).jpeg",
+    sourceFile: "Images/Vehicle Compartment Shutter.jpeg",
     category: "shutters",
   },
   {
@@ -182,7 +181,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-38.webp",
     width: 450,
     height: 1023,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.48 PM.jpeg",
+    sourceFile: "Images/Stainless Steel Rolling Shutter.jpeg",
     category: "shutters",
   },
   {
@@ -191,7 +190,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-41.webp",
     width: 720,
     height: 911,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.47.49 PM.jpeg",
+    sourceFile: "Images/MS Double Door.jpeg",
     category: "gates",
   },
   {
@@ -200,7 +199,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-42.webp",
     width: 1200,
     height: 1600,
-    sourceFile: "WhatsApp Image 2026-11-28 at 9.51.57 PM.jpeg",
+    sourceFile: "Images/Aluminium Louvered Door.jpeg",
     category: "gates",
   },
   {
@@ -209,7 +208,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-44.webp",
     width: 1200,
     height: 1600,
-    sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.31.54 PM.jpeg",
+    sourceFile: "Images/Grille Rolling Shutter.jpeg",
     category: "shutters",
   },
   {
@@ -218,7 +217,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-45.webp",
     width: 1200,
     height: 1600,
-    sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.31.55 PM.jpeg",
+    sourceFile: "Images/Aluminium Shutter Slats.jpeg",
     category: "details",
   },
   {
@@ -227,7 +226,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-47.webp",
     width: 1200,
     height: 1600,
-    sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.32.56 PM.jpeg",
+    sourceFile: "Images/Safety Door & Shutter.jpeg",
     category: "gates",
   },
   {
@@ -236,7 +235,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-48.webp",
     width: 1200,
     height: 1600,
-    sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.33.44 PM.jpeg",
+    sourceFile: "Images/Drainage Grating.jpeg",
     category: "details",
   },
   {
@@ -245,8 +244,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-51-clean.webp",
     width: 1086,
     height: 1448,
-    sourceFile:
-      "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.31 PM (1).jpeg",
+    sourceFile: "Images/Steel Rolling Shutter Installation.webp",
     category: "shutters",
   },
   {
@@ -255,8 +253,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-52.webp",
     width: 373,
     height: 610,
-    sourceFile:
-      "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.31 PM (2).jpeg",
+    sourceFile: "Images/Polycarbonate Rolling Shutter Assembly.jpeg",
     category: "shutters",
   },
   {
@@ -265,7 +262,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-53-clean.webp",
     width: 1086,
     height: 1448,
-    sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.31 PM.jpeg",
+    sourceFile: "Images/Rolling Shutter Side View.webp",
     category: "shutters",
   },
   {
@@ -274,8 +271,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-56.webp",
     width: 1200,
     height: 1600,
-    sourceFile:
-      "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.33 PM (2).jpeg",
+    sourceFile: "Images/Corrugated Metal Gate.jpeg",
     category: "gates",
   },
   {
@@ -284,8 +280,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-57-clean.webp",
     width: 1086,
     height: 1448,
-    sourceFile:
-      "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.34 PM (1).jpeg",
+    sourceFile: "Images/Stainless Steel Shutter Installation.webp",
     category: "shutters",
   },
   {
@@ -294,8 +289,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-59-clean.webp",
     width: 1086,
     height: 1448,
-    sourceFile:
-      "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.35 PM (1).jpeg",
+    sourceFile: "Images/Stainless Steel Rolling Shutters.webp",
     category: "shutters",
   },
   {
@@ -304,8 +298,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-61-clean.webp",
     width: 1086,
     height: 1448,
-    sourceFile:
-      "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.37 PM (2).jpeg",
+    sourceFile: "Images/Motorised Rolling Shutter.webp",
     category: "shutters",
   },
   {
@@ -314,7 +307,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-63.webp",
     width: 1600,
     height: 718,
-    sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.39 PM.jpeg",
+    sourceFile: "Images/Striped Awning Installation.jpeg",
     category: "sheds",
   },
   {
@@ -323,8 +316,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-64.webp",
     width: 1600,
     height: 718,
-    sourceFile:
-      "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.41 PM (2).jpeg",
+    sourceFile: "Images/Staircase Railing.jpeg",
     category: "railings",
   },
   {
@@ -333,7 +325,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-65.webp",
     width: 718,
     height: 1600,
-    sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.41 PM.jpeg",
+    sourceFile: "Images/Tempo Rolling Shutter.jpeg",
     category: "shutters",
   },
   {
@@ -342,8 +334,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-66.webp",
     width: 780,
     height: 1040,
-    sourceFile:
-      "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.44 PM (1).jpeg",
+    sourceFile: "Images/Perforated Rolling Shutter.jpeg",
     category: "shutters",
   },
   {
@@ -352,7 +343,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-67.webp",
     width: 899,
     height: 1599,
-    sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.44 PM.jpeg",
+    sourceFile: "Images/Sliding Entrance Gate.jpeg",
     category: "gates",
   },
   {
@@ -361,8 +352,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-70.webp",
     width: 1600,
     height: 718,
-    sourceFile:
-      "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.45 PM (3).jpeg",
+    sourceFile: "Images/Shopfront Awning.jpeg",
     category: "sheds",
   },
   {
@@ -371,7 +361,7 @@ export const galleryPhotos = [
     src: "/images/gallery/photo-71.webp",
     width: 1152,
     height: 864,
-    sourceFile: "New/2026-11-28/WhatsApp Image 2026-11-28 at 10.34.45 PM.jpeg",
+    sourceFile: "Images/Residential Awning Installation.jpeg",
     category: "sheds",
   },
 ] as const;
