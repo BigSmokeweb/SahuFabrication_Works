@@ -87,3 +87,9 @@ CI runs lint, TypeScript, unit tests, dependency audits, the production build an
 ## Repository and release
 
 Only `main` is retained. Commits are authored by Milind Sahu. Scheduled Dependabot version-update PRs are paused at the owner's request. Publishing source does not deploy the website. Verified phone details, enquiry delivery setup and deployment verification remain pending.
+
+## Monthly maintenance
+
+- Run `npm audit` and review reported vulnerabilities.
+- Update dependencies in a reviewed change.
+- Rerun CI, including the build and browser tests, before publishing.

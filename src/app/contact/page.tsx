@@ -1,3 +1,6 @@
+import { headers } from "next/headers";
+import { JsonLd } from "@/components/json-ld";
+import { localBusinessJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry-form";
@@ -20,9 +23,11 @@ export default async function Contact({
   searchParams: Promise<{ service?: string }>;
 }) {
   const { service } = await searchParams;
+  const nonce = (await headers()).get("x-nonce") || undefined;
   const enabled = isEnquiryDeliveryConfigured();
   return (
     <>
+      <JsonLd data={localBusinessJsonLd()} />
       <section className="section wrap contact-layout page-content">
         <div className="contact-info">
           <p className="eyebrow">GET IN TOUCH</p>
@@ -91,7 +96,7 @@ export default async function Contact({
             </p>
           </div>
         </div>
-        <EnquiryForm service={service} enabled={enabled} />
+        <EnquiryForm service={service} enabled={enabled} nonce={nonce} />
       </section>
     </>
   );

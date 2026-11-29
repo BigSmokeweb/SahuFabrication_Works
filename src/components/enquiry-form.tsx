@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { Turnstile } from "@/components/turnstile";
+import { useCallback, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -12,9 +13,11 @@ import {
 export function EnquiryForm({
   service = "",
   enabled = false,
+  nonce,
 }: {
   service?: string;
   enabled?: boolean;
+  nonce?: string;
 }) {
   const {
     register,
@@ -22,6 +25,7 @@ export function EnquiryForm({
     formState: { errors, isSubmitting },
     reset,
     getValues,
+    setValue,
   } = useForm<Enquiry>({
     resolver: zodResolver(enquirySchema),
     defaultValues: {
@@ -33,6 +37,16 @@ export function EnquiryForm({
       website: "",
     },
   });
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const deliveryEnabled = enabled && !!siteKey;
+  const [resetCount, setResetCount] = useState(0);
+  const onToken = useCallback((token: string) => {
+    setValue("turnstileToken", token);
+  }, [setValue]);
+  function resetChallenge() {
+    onToken("");
+    setResetCount((count) => count + 1);
+  }
   const [status, setStatus] = useState("");
   const [success, setSuccess] = useState(false);
   const [copy, setCopy] = useState("");
@@ -42,9 +56,18 @@ export function EnquiryForm({
   async function submit(data: Enquiry) {
     setStatus("");
     setSuccess(false);
+    if (deliveryEnabled && !data.turnstileToken) {
+      setStatus("Please complete the security check and try again.");
+      resetChallenge();
+      return;
+    }
     const payload = JSON.stringify(data);
-    if (lastPayload.current !== payload) key.current = null;
-    lastPayload.current = payload;
+    // A fresh challenge token must not change email retry identity.
+    const { turnstileToken: ignoredToken, ...enquiry } = data;
+    void ignoredToken;
+    const fingerprint = JSON.stringify(enquiry);
+    if (lastPayload.current !== fingerprint) key.current = null;
+    lastPayload.current = fingerprint;
     key.current ??= crypto.randomUUID();
     try {
       const res = await fetch("/api/enquiry", {
@@ -69,6 +92,8 @@ export function EnquiryForm({
       setStatus(
         "Delivery could not be confirmed. Your enquiry is still in the form. Please copy it or retry.",
       );
+    } finally {
+      resetChallenge();
     }
   }
   async function copyEnquiry() {
@@ -115,13 +140,13 @@ export function EnquiryForm({
         Share a few details about your project and the service you’re looking
         for.
       </p>
-      {!enabled && (
+      {!deliveryEnabled && (
         <p className="notice">
           Online delivery will open after contact setup. You can prepare and
           copy your enquiry below.
         </p>
       )}
-      <form onSubmit={(e) => void handleSubmit(submit)(e)} noValidate>
+      <form onSubmit={(e) => void handleSubmit(submit, resetChallenge)(e)} noValidate>
         {/* Do not store enquiry data in browser storage. */}
         <div className="form-grid">
           {field("name", "Your name *")}
@@ -172,6 +197,9 @@ export function EnquiryForm({
             autoComplete="off"
           />
         </div>
+        {deliveryEnabled && siteKey && (
+          <Turnstile siteKey={siteKey} nonce={nonce} onToken={onToken} resetCount={resetCount} />
+        )}
         <label className="consent">
           <input
             {...register("consent")}
@@ -181,7 +209,7 @@ export function EnquiryForm({
           />
           <span>
             I agree to the use of these details to respond to my enquiry, as
-            described in the <Link href="/privacy">Privacy Policy</Link>. *
+            described in the <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms of Use</Link>. *
           </span>
         </label>
         {errors.consent && (

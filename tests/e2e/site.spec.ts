@@ -383,3 +383,53 @@ test("production headers and endpoint integrity", async ({ request }) => {
   );
   expect((await request.get("/missing-page")).status()).toBe(404);
 });
+
+
+test("terms and privacy are accessible from the footer", async ({ page }) => {
+  const response = await page.goto("/terms");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Terms of use.");
+  await expect(page.locator("footer").getByRole("link", { name: "Privacy Policy", exact: true })).toHaveAttribute("href", "/privacy");
+  await expect(page.locator("footer").getByRole("link", { name: "Terms", exact: true })).toHaveAttribute("href", "/terms");
+});
+
+test("home, contact and services publish valid nonce-protected structured data and canonicals", async ({ page }) => {
+  for (const path of ["/", "/contact?service=Rolling%20Shutters", "/services/motorised-rolling-shutters", "/about", "/privacy", "/terms"]) {
+    const response = await page.goto(path);
+    const canonical = new URL(path, "http://localhost:3000");
+    canonical.search = "";
+    const actualCanonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    expect(new URL(actualCanonical!).href).toBe(canonical.href);
+    const scripts = page.locator('script[type="application/ld+json"]');
+    const shouldHaveData = path === "/" || path.startsWith("/contact") || path.startsWith("/services/");
+    await expect(scripts).toHaveCount(shouldHaveData ? 1 : 0);
+    if (shouldHaveData) {
+      const data = JSON.parse((await scripts.textContent())!);
+      expect(data["@context"]).toBe("https://schema.org");
+      const nonce = await scripts.evaluate((element) => (element as HTMLScriptElement).nonce);
+      expect(nonce).toBeTruthy();
+      expect(response?.headers()["content-security-policy"]).toContain(`'nonce-${nonce}'`);
+      if (path.startsWith("/services/")) {
+        expect(data["@graph"][0]["@type"]).toBe("Service");
+        expect(data["@graph"][1].itemListElement).toHaveLength(3);
+      } else {
+        expect(data["@type"]).toContain("LocalBusiness");
+        expect(data).not.toHaveProperty("telephone");
+      }
+    }
+  }
+});
+
+test("Turnstile CSP permissions are restricted to contact and preserve script nonces", async ({ request }) => {
+  const contact = await request.get("/contact");
+  const policy = contact.headers()["content-security-policy"];
+  for (const directive of ["script-src", "frame-src", "connect-src"]) {
+    expect(policy.split(";").find((part) => part.trim().startsWith(directive + " "))).toContain("https://challenges.cloudflare.com");
+  }
+  const scripts = policy.split(";").find((part) => part.trim().startsWith("script-src "))!;
+  expect(scripts).toContain("'nonce-");
+  expect(scripts).toContain("'strict-dynamic'");
+  expect(scripts).not.toContain("'unsafe-inline'");
+  const home = await request.get("/");
+  expect(home.headers()["content-security-policy"]).not.toContain("challenges.cloudflare.com");
+});

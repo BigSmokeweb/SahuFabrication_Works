@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { enquirySchema } from "../../src/lib/enquiry-schema";
+import { enquirySchema, formatEnquiry } from "../../src/lib/enquiry-schema";
 import { createEnquiryHandler } from "../../src/lib/enquiry-handler";
 const valid = {
   name: "Asha Patil",
@@ -166,5 +166,55 @@ describe("Request integrity and delivery", () => {
     const { handler, deps } = setup();
     expect((await handler(request())).status).toBe(200);
     expect(deps.send).toHaveBeenCalledWith(valid, headers["Idempotency-Key"]);
+  });
+});
+
+
+describe("Turnstile validation and handler ordering", () => {
+  it("accepts optional bounded string tokens and excludes them from email", () => {
+    expect(enquirySchema.safeParse(valid).success).toBe(true);
+    expect(enquirySchema.safeParse({ ...valid, turnstileToken: "x".repeat(2048) }).success).toBe(true);
+    expect(enquirySchema.safeParse({ ...valid, turnstileToken: "x".repeat(2049) }).success).toBe(false);
+    expect(enquirySchema.safeParse({ ...valid, turnstileToken: 123 }).success).toBe(false);
+    expect(formatEnquiry(enquirySchema.parse({ ...valid, turnstileToken: "secret-challenge-token" }))).not.toContain("secret-challenge-token");
+  });
+  it.each(["missing", "rejected", "throws", "timeout"])("fails closed for %s challenges before consuming quotas", async (failure) => {
+    const { deps } = setup();
+    const verifyHuman = vi.fn(async () => {
+      if (failure === "throws") throw new Error("verification unavailable");
+      if (failure === "timeout") throw new DOMException("Timed out", "TimeoutError");
+      return false;
+    });
+    const handler = createEnquiryHandler({ ...deps, verifyHuman });
+    const result = await handler(request({ ...valid, ...(failure === "missing" ? {} : { turnstileToken: "challenge" }) }));
+    expect(result.status).toBe(400);
+    expect(await result.json()).toEqual({ message: "Please complete the security check and try again." });
+    expect(deps.limit).not.toHaveBeenCalled();
+    expect(deps.send).not.toHaveBeenCalled();
+    if (failure === "missing") expect(verifyHuman).not.toHaveBeenCalled();
+  });
+  it("verifies before rate limiting and sending, forwarding only the trusted IP", async () => {
+    const { deps } = setup();
+    const order: string[] = [];
+    const verifyHuman = vi.fn(async () => { order.push("verify"); return true; });
+    deps.limit.mockImplementation(async () => { order.push("limit"); return true; });
+    deps.send.mockImplementation(async () => { order.push("send"); return true; });
+    const handler = createEnquiryHandler({ ...deps, verifyHuman });
+    expect((await handler(request({ ...valid, turnstileToken: "challenge" }, {
+      "x-vercel-forwarded-for": "203.0.113.9, 203.0.113.10",
+      "x-forwarded-for": "198.51.100.1",
+    }))).status).toBe(200);
+    expect(order).toEqual(["verify", "limit", "send"]);
+    expect(verifyHuman).toHaveBeenCalledWith("challenge", "203.0.113.9");
+  });
+  it("checks availability and request integrity before verifying", async () => {
+    const { deps } = setup();
+    const verifyHuman = vi.fn(async () => true);
+    const handler = createEnquiryHandler({ ...deps, configured: () => false, verifyHuman });
+    expect((await handler(request(valid))).status).toBe(503);
+    expect((await handler(request(valid, { Origin: "https://evil.example" }))).status).toBe(403);
+    expect((await handler(request({ ...valid, unexpected: true }))).status).toBe(400);
+    expect((await handler(request(valid, { "Idempotency-Key": "bad" }))).status).toBe(400);
+    expect(verifyHuman).not.toHaveBeenCalled();
   });
 });

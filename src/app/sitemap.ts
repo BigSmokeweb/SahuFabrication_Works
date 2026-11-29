@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { categories, services } from "@/lib/services";
+const lastModified = "2026-11-29T00:00:00.000Z";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = process.env.SITE_URL;
   if (!base) return [];
@@ -11,8 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/gallery",
       "/contact",
       "/privacy",
+      "/terms",
       ...categories.map((c) => "/services/" + c.slug),
       ...services.map((s) => "/services/" + s.slug),
     ]),
-  ].map((path) => ({ url: base + path }));
+  ].map((path) => ({ url: base + path, lastModified }));
 }

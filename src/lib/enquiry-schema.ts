@@ -39,6 +39,7 @@ export const enquirySchema = z
       .max(2000, "Use 2,000 characters or fewer."),
     consent: z.literal(true, { error: "Please agree to the privacy notice." }),
     website: z.string().max(0),
+    turnstileToken: z.string().max(2048).optional(),
   })
   .strict();
 export type Enquiry = z.infer<typeof enquirySchema>;

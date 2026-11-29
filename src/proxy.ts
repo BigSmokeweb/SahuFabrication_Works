@@ -5,10 +5,13 @@ export function proxy(request: NextRequest) {
   const localPreview = ["localhost", "127.0.0.1"].includes(
     request.nextUrl.hostname,
   );
-  const csp = `default-src 'self'; script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}; style-src 'self' 'nonce-${nonce}'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'${dev ? " ws: wss:" : ""}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';${dev || localPreview ? "" : " upgrade-insecure-requests;"}`;
+  const turnstile = request.nextUrl.pathname === "/contact"
+    ? " https://challenges.cloudflare.com"
+    : "";
+  const csp = `default-src 'self'; script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${turnstile}${dev ? " 'unsafe-eval'" : ""}; style-src 'self' 'nonce-${nonce}'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'${turnstile}${dev ? " ws: wss:" : ""}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';${dev || localPreview ? "" : " upgrade-insecure-requests;"}`;
   const mapCsp = csp.replace(
     "object-src 'none';",
-    "object-src 'none'; frame-src https://www.google.com;",
+    `object-src 'none'; frame-src https://www.google.com${turnstile};`,
   );
   const headers = new Headers(request.headers);
   headers.set("x-nonce", nonce);
