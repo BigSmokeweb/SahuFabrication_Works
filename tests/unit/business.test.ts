@@ -60,3 +60,10 @@ it("resolves every guide and gives individual products distinct explanations", (
   expect(new Set(introductions).size).toBe(services.length);
   expect(getServiceGuide("unknown-service")).toBeNull();
 });
+
+it("keeps unconfirmed legal and privacy details unpublished", () => {
+  expect(business.privacyEmail).toBeNull();
+  expect(business.retentionMonths).toBeNull();
+  expect(business.legalOwnerName).toBeNull();
+  expect(business.gstin).toBeNull();
+});
