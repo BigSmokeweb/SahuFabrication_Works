@@ -36,7 +36,9 @@ export default function Terms() {
       <h2>Product images</h2>
       <p>
         Product illustrations are visual concepts, not photographs of completed
-        projects. The work gallery and workshop photographs show actual work and
+        projects. Licensed service photographs show representative examples;
+        see our <Link href="/photo-credits">photo credits</Link> for sources and
+        licences. The work gallery and workshop photographs show actual work and
         premises. Images do not guarantee that a particular design, material or
         finish is suitable for your site.
       </p>

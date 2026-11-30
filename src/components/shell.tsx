@@ -11,6 +11,8 @@ import {
   ChevronDown,
   ChevronRight,
   ArrowUpRight,
+  ArrowUp,
+  Mail,
   DoorOpen,
   PanelsTopLeft,
   Warehouse,
@@ -19,7 +21,8 @@ import {
   Layers,
   GalleryVerticalEnd,
 } from "lucide-react";
-import { business, phoneLink, whatsappLink } from "@/lib/business";
+import { business, directionsLink, phoneLink, whatsappLink } from "@/lib/business";
+import { shopVisitNote } from "@/lib/workshop";
 import { categories, services } from "@/lib/services";
 const categoryIcons = [
   GalleryVerticalEnd,
@@ -303,62 +306,95 @@ export function Header() {
 }
 export function Footer() {
   return (
-    <footer>
+    <footer className="site-footer" aria-label="Company information">
       <div className="wrap footer-grid">
-        <div>
+        <div className="footer-about">
           <Brand />
-          <p>
-            Practical metalwork. Thoughtful fabrication.
-            <br />
-            Made around your requirements.
+          <p className="footer-intro">
+            Rolling shutters, gates, aluminium work and custom fabrication
+            for the places you live and work.
           </p>
-          <span className="location">
-            <MapPin size={16} />
-            {business.locality}
+          <span className="footer-locality">
+            <MapPin size={15} aria-hidden="true" />
+            Louis Wadi · Thane West
           </span>
-        </div>
-        <div>
-          <h2>Explore</h2>
-          {links.map(([url, label]) => (
-            <Link key={url} href={url}>
-              {label}
-            </Link>
-          ))}
-        </div>
-        <div>
-          <h2>What we do</h2>
-          <Link href="/services/rolling-shutters">Rolling shutters</Link>
-          <Link href="/services/gates-and-doors">Gates & safety doors</Link>
-          <Link href="/services/aluminium-work">Aluminium work</Link>
-          <Link href="/services/sheds-and-awnings">Sheds & awnings</Link>
-        </div>
-        <div>
-          <h2>Let’s talk fabrication.</h2>
-          <p>
-            Have a requirement in mind?
-            <br />
-            Tell us about your space.
-          </p>
-          <Link className="button primary" href="/contact">
-            Make an Enquiry
+          <Link className="footer-story" href="/about">
+            Get to know our workshop <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
+        </div>
+        <nav className="footer-nav" aria-labelledby="footer-explore-title">
+          <h2 id="footer-explore-title">Explore</h2>
+          <ul>
+            {links.map(([url, label]) => (
+              <li key={url}><Link href={url}>{label}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <nav className="footer-nav" aria-labelledby="footer-services-title">
+          <h2 id="footer-services-title">Our services</h2>
+          <ul>
+            {categories.map((category) => (
+              <li key={category.slug}>
+                <Link href={`/services/${category.slug}`}>{category.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <section className="footer-visit" aria-labelledby="footer-visit-title">
+          <h2 id="footer-visit-title">Visit the workshop</h2>
+          <address className="footer-address">
+            <MapPin size={20} aria-hidden="true" />
+            <div>
+              <strong>{business.name}</strong>
+              <p>{business.verifiedAddress}</p>
+            </div>
+          </address>
+          <a className="footer-directions" href={directionsLink} target="_blank" rel="noopener noreferrer">
+            Get directions <ArrowUpRight size={17} aria-hidden="true" />
+            <span className="sr-only"> (opens Google Maps in a new tab)</span>
+          </a>
+          <p className="footer-visit-note">{shopVisitNote}</p>
           {business.verifiedPhone && (
-            <>
+            <div className="footer-phone-links">
               <a href={phoneLink(business.verifiedPhone)}>Call us</a>
               <a href={whatsappLink(business.verifiedPhone)}>WhatsApp</a>
-            </>
+            </div>
           )}
-        </div>
+        </section>
       </div>
-      <div className="wrap footer-bottom">
-        <span>
-          © {new Date().getFullYear()} {business.legalOwnerName
-            ? `${business.legalOwnerName}, ${business.name}`
-            : business.name}. All rights reserved.
-        </span>
-        {business.gstin && <span>GSTIN: {business.gstin}</span>}
-        <Link href="/privacy">Privacy Policy</Link>
-        <Link href="/terms">Terms</Link>
+      <div className="wrap">
+        <div className="footer-contact">
+          <div>
+            <h2>Have a project in mind?</h2>
+            <p>Share your idea, measurements or a photo of your space.</p>
+          </div>
+          <div className="footer-contact-actions">
+            <a className="footer-email" href={`mailto:${business.enquiryEmail}`}>
+              <Mail size={18} aria-hidden="true" />{business.enquiryEmail}
+            </a>
+            <Link className="button primary" href="/contact">
+              Make an Enquiry <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <div className="footer-copyright">
+            <span>
+              © {new Date().getFullYear()} {business.legalOwnerName
+                ? `${business.legalOwnerName}, ${business.name}`
+                : business.name}. All rights reserved.
+            </span>
+            {business.gstin && <span>GSTIN: {business.gstin}</span>}
+          </div>
+          <nav className="footer-legal" aria-label="Legal information">
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/photo-credits">Photo credits</Link>
+          </nav>
+          <a className="footer-top" href="#main">
+            Back to top <ArrowUp size={15} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </footer>
   );

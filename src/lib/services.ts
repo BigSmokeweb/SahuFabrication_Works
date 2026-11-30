@@ -5,7 +5,8 @@ export const categories = [
     short: "Security that rolls into place.",
     description:
       "Practical shutter solutions for shops, garages, warehouses and everyday commercial spaces. Explore manual and motorised options to suit your opening and how you use it.",
-    image: "/images/products/rolling-shutters.webp",
+    image: "/images/services/rolling-shutters.webp",
+    imageAlt: "Closed grey metal rolling shutter at a building entrance",
     icon: "shutter",
     products: [
       "Gear rolling shutters",
@@ -32,7 +33,8 @@ export const categories = [
     short: "A stronger welcome, made for you.",
     description:
       "Fabricated entrance gates and safety doors designed around your property. Discuss the layout, access needs and finish for a practical, considered entrance.",
-    image: "/images/products/gates-and-doors.webp",
+    image: "/images/services/gates-and-doors.webp",
+    imageAlt: "Decorative metal sliding gate with an electric opener",
     icon: "gate",
     products: [
       "Safety doors",
@@ -55,7 +57,8 @@ export const categories = [
     short: "Clean lines. Everyday function.",
     description:
       "Aluminium sliding windows and fabrication for homes, offices and commercial spaces. Choose a layout that makes sense for your space and ventilation needs.",
-    image: "/images/products/aluminium-work.webp",
+    image: "/images/services/aluminium-work.webp",
+    imageAlt: "An aluminium window-frame sample showing glazing and frame sections",
     icon: "window",
     products: [
       "Aluminium sliding windows",
@@ -75,7 +78,8 @@ export const categories = [
     short: "Make more of your outdoor space.",
     description:
       "Car parking sheds and awnings planned around the available area, access and everyday use. Dimensions, supports and materials are discussed for each site.",
-    image: "/images/products/sheds-and-awnings.webp",
+    image: "/images/services/sheds-and-awnings.webp",
+    imageAlt: "Metal-framed carport and storage shelter beside a house",
     icon: "shed",
     products: ["Car parking sheds", "Awnings"],
     features: [
@@ -91,7 +95,8 @@ export const categories = [
     short: "Your requirement. Our craft.",
     description:
       "General and construction-related metal fabrication for practical building needs. Share your drawing, measurements or idea to discuss a suitable way forward.",
-    image: "/images/products/general-fabrication.webp",
+    image: "/images/services/general-fabrication.webp",
+    imageAlt: "A welder joining metal sections in a workshop",
     icon: "fabrication",
     products: ["General fabrication", "Construction-related fabrication"],
     features: [
@@ -107,7 +112,8 @@ export const categories = [
     short: "Clearer routes. Better organised spaces.",
     description:
       "Speed breaker fitting, expandable barriers, plastic road barricades and flexible traffic delineator posts for parking areas, premises and construction sites. Product selection, positioning and fixing depend on the approved site layout and the intended use.",
-    image: "/images/site-safety.svg",
+    image: "/images/services/site-safety-fittings.webp",
+    imageAlt: "Orange traffic cones beside a portable road safety barrier",
     icon: "fabrication",
     products: [
       "Speed breaker fitting",
@@ -129,6 +135,7 @@ export const categories = [
     description:
       "PVC divider and corner fittings for finishing and joining requirements. Discuss the profile, dimensions and intended application before ordering.",
     image: "/images/products/pvc-fittings.webp",
+    imageAlt: "PVC divider and corner profile illustration",
     icon: "pvc",
     products: ["PVC divider fittings", "PVC corner fittings"],
     features: [

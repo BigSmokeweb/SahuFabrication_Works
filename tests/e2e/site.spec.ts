@@ -328,6 +328,7 @@ test("responsive widths have no horizontal overflow and menu works", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Open navigation" }).click();
   await page
+    .locator("header")
     .getByRole("navigation")
     .getByRole("link", { name: "Contact Us", exact: true })
     .click();

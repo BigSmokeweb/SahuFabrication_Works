@@ -1,6 +1,7 @@
 export const business = {
   name: "Sahu Fabrication Works",
   locality: "Thane West, Maharashtra",
+  enquiryEmail: "sahufabrication.info@gmail.com",
   // Phone and establishment year still await owner confirmation.
   verifiedPhone: null as string | null,
   verifiedAddress:
