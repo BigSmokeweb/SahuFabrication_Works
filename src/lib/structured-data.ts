@@ -5,6 +5,20 @@ export function serializeJsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+export function websiteJsonLd(details = business) {
+  if (!details.siteUrl) return null;
+  const url = new URL("/", details.siteUrl).href;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": new URL("/#website", url).href,
+    name: details.name,
+    url,
+    inLanguage: "en-IN",
+    publisher: { "@id": new URL("/#business", url).href },
+  };
+}
+
 export function localBusinessJsonLd(details = business) {
   if (!details.siteUrl) return null;
   return {
@@ -13,7 +27,9 @@ export function localBusinessJsonLd(details = business) {
     "@id": new URL("/#business", details.siteUrl).href,
     name: details.name,
     url: details.siteUrl,
-    image: new URL("/images/hero.webp", details.siteUrl).href,
+    image: new URL("/images/workshop/workshop-interior.webp", details.siteUrl).href,
+    email: details.enquiryEmail,
+    sameAs: ["https://maps.app.goo.gl/JN7yfYjikLEkuGYd8"],
     address: {
       "@type": "PostalAddress",
       streetAddress:

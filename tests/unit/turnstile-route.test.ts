@@ -18,6 +18,9 @@ function configure() {
   requiredKeys.forEach((key) => vi.stubEnv(key, "test-only-value"));
   vi.stubEnv("SITE_URL", "https://sahu.example");
   vi.stubEnv("VERCEL", "1");
+  vi.stubEnv("ADMIN_EMAIL", "admin@example.com");
+  vi.stubEnv("ADMIN_PASSWORD_HASH", "a".repeat(32) + ":" + "b".repeat(128));
+  vi.stubEnv("ENQUIRY_RETENTION_DAYS", "180");
 }
 function request() {
   return new Request("https://sahu.example/api/enquiry", {

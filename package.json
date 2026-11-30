@@ -9,6 +9,7 @@
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "admin:setup": "node tools/admin-setup.mjs",
     "test:e2e": "playwright test",
     "audit": "npm audit --audit-level=high",
     "format": "prettier --write ."

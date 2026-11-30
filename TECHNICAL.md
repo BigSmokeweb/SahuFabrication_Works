@@ -39,7 +39,7 @@ npm run start
 
 ## Technology
 
-Next.js 16.4.6, React 19.3.1, strict TypeScript, Tailwind CSS, Lucide, React Hook Form, Zod, Resend and Upstash. CSS handles transitions and accessibility preferences. Pointer Events and a small interruptible spring provide hero-swipe feedback without an additional animation runtime. Content pages use server rendering so each response can have a fresh CSP nonce. No database, accounts, analytics, uploads or admin system.
+Next.js 16.4.6, React 19.3.1, strict TypeScript, Tailwind CSS, Lucide, React Hook Form, Zod, Resend and Upstash. CSS handles transitions and accessibility preferences. Pointer Events and a small interruptible spring provide hero-swipe feedback without an additional animation runtime. Content pages use server rendering so each response can have a fresh CSP nonce. A private admin desk uses Upstash Redis for enquiries and server-side sessions, with owner-approved 180-day enquiry expiry. There are no public customer accounts, analytics or uploads.
 
 ## Final gallery
 
@@ -93,3 +93,6 @@ Only `main` is retained. Commits are authored by Milind Sahu. Scheduled Dependab
 - Run `npm audit` and review reported vulnerabilities.
 - Update dependencies in a reviewed change.
 - Rerun CI, including the build and browser tests, before publishing.
+## Enquiry admin desk
+
+Private inbox, sign-in, storage, retention and deployment setup are documented in [docs/ADMIN.md](docs/ADMIN.md). The owner-approved inbox retention is 180 days. Email notifications are optional; durable inbox storage is required before the contact form accepts a submission.

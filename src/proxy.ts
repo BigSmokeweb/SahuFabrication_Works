@@ -18,6 +18,10 @@ export function proxy(request: NextRequest) {
   headers.set("Content-Security-Policy", mapCsp);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set("Content-Security-Policy", mapCsp);
+  if (request.nextUrl.pathname.startsWith("/admin")) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    response.headers.set("Cache-Control", "private, no-store, max-age=0");
+  }
   return response;
 }
 export const config = {

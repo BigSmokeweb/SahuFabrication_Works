@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Header, Footer } from "@/components/shell";
+import { SiteFrame } from "@/components/site-frame";
 import "./globals.css";
 import { headers } from "next/headers";
 const origin = process.env.SITE_URL;
 export const metadata: Metadata = {
   title: {
-    default: "Sahu Fabrication Works | Louis Wadi, Thane West",
+    default: "Sahu Fabrication Works | Rolling Shutters & Gates in Thane West",
     template: "%s | Sahu Fabrication Works",
   },
   description:
@@ -47,9 +47,7 @@ export default async function RootLayout({
   return (
     <html lang="en-IN">
       <body>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <SiteFrame>{children}</SiteFrame>
       </body>
     </html>
   );

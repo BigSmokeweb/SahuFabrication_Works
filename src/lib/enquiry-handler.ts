@@ -5,6 +5,7 @@ type Dependencies = {
   verifyHuman?: (token: string, ip?: string) => Promise<boolean>;
   limit: (request: Request) => Promise<boolean>;
   send: (data: Enquiry, key: string) => Promise<boolean>;
+  save?: (data: Enquiry, key: string) => Promise<boolean>;
 };
 const response = (status: number, message: string) =>
   Response.json(
@@ -103,6 +104,19 @@ export function createEnquiryHandler(deps: Dependencies) {
           429,
           "Too many enquiries. Please wait 10 minutes before trying again.",
         );
+      if (deps.save) {
+        if (!(await deps.save(data.data, key)))
+          return response(503, "Your enquiry could not be saved. Please copy it and try again.");
+        // Storage is the source of truth. A notification failure must never
+        // tell a customer that an already saved enquiry was lost.
+        try {
+          if (!(await deps.send(data.data, key)))
+            console.error(JSON.stringify({ event: "enquiry_notification_unavailable" }));
+        } catch {
+          console.error(JSON.stringify({ event: "enquiry_notification_unavailable" }));
+        }
+        return response(200, "Your enquiry has been received. Our team will review your requirement. Thank you.");
+      }
       if (!(await deps.send(data.data, key))) {
         console.error(JSON.stringify({ event: "enquiry_delivery_failed" }));
         return response(

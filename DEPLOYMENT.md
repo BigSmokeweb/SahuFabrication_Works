@@ -5,11 +5,11 @@
 1. Import the existing `BigSmokeweb/SahuFabrication_Works` repository. Do not create another repository. Select Next.js, Node.js 24, `npm ci`, and `npm run build`.
 2. Deploy a development branch as a Vercel Preview. The application sends `X-Robots-Tag: noindex, nofollow` outside Vercel Production and robots disallows indexing. Use Vercel deployment protection as well; noindex is not access control.
 3. Set `SITE_URL` to the exact canonical origin for the environment, without a trailing slash. A current Vercel preview origin from `VERCEL_URL` is accepted automatically. Test preview and production values separately.
-4. For email, configure `RESEND_API_KEY`, a domain-verified `ENQUIRY_FROM_EMAIL`, and the owner-approved `ENQUIRY_TO_EMAIL`.
+4. For optional email alerts, configure `RESEND_API_KEY`, a domain-verified `ENQUIRY_FROM_EMAIL`, and the owner-approved `ENQUIRY_TO_EMAIL`. The private inbox is the source of truth; an email failure does not reject a saved enquiry.
 5. Provision Upstash Redis and set its HTTPS REST URL/token. Generate a high-entropy `RATE_LIMIT_SALT` and store it as a secret. Set expirations/retention and access controls in the provider. Do not commit actual values.
 6. Confirm the call/WhatsApp number and full address in `src/lib/business.ts`. Confirm the establishment year before adding it to business copy. Add verified LocalBusiness JSON-LD and canonical metadata after the domain/location are approved.
-7. Approve the privacy contact and a retention/deletion schedule. Replace illustrative concepts with approved real photographs as available.
-8. Run the checks listed in TECHNICAL.md, submit one controlled enquiry to the approved recipient, confirm actual inbox receipt, then test failure handling and the shared limiter across separate instances. No email was sent in local tests.
+7. Follow [private admin setup](docs/ADMIN.md): configure `ADMIN_EMAIL`, a salted `ADMIN_PASSWORD_HASH` generated locally with `npm run admin:setup`, and `ENQUIRY_RETENTION_DAYS=180` (approved by the owner). Website enquiries remain disabled until admin access, storage and human verification are configured.
+8. Run the checks listed in TECHNICAL.md, submit one clearly labelled controlled enquiry, confirm it appears in the authenticated admin inbox, save a note/status and refresh, then verify logout blocks the API. If email alerts are configured, also confirm actual mailbox receipt. Test failure handling and the shared limiter across separate instances. No production enquiry or email was sent in local tests.
 
 ## Production approval
 
@@ -17,11 +17,11 @@ Only promote after owner approval, passing CI, zero known unresolved high/critic
 
 ## Monitoring
 
-Use Vercel's restricted runtime logs for fixed `enquiry_delivery_failed` / `enquiry_service_unavailable` events. Configure an alert for these events and high 5xx/429 rates after owner account access is provided. Check Resend accepted/delivered/bounced events in its restricted dashboard. Never include raw customer data in telemetry. Configure uptime monitoring for `/` and delivery-service status using owner-approved services; no monitoring account was created.
+Use Vercel's restricted runtime logs for fixed `enquiry_delivery_failed`, `enquiry_service_unavailable` and `enquiry_notification_unavailable` events. The last event concerns an optional alert, not loss of a saved record. Configure alerts and review high 5xx/429 rates after owner account access is provided. Check Resend accepted/delivered/bounced events if email is enabled. Never include raw customer data in telemetry. Configure uptime monitoring for `/` and service status using owner-approved services; no monitoring account was created.
 
 ## Rollback and recovery
 
-Record the current production deployment ID before promotion. In Vercel, promote the previous known-good deployment if error rates or delivery failures increase. Restore its matching environment configuration separately if it changed. Re-run a controlled delivery check. Enquiry data lives in the business email system; the owner must configure mailbox backup and retention. The application has no persistent customer database.
+Record the current production deployment ID before promotion. In Vercel, promote the previous known-good deployment if error rates or delivery failures increase. Restore its matching environment configuration separately if it changed. Re-run a controlled delivery check. Customer enquiries live in Upstash Redis and expire 180 days after submission; deployment rollback must not clear that database. The owner manages any provider backups and email-copy retention separately. Password-hash rotation invalidates existing admin sessions.
 
 ## GitHub
 

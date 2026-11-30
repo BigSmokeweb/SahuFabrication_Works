@@ -395,22 +395,31 @@ test("terms and privacy are accessible from the footer", async ({ page }) => {
   await expect(page.locator("footer").getByRole("link", { name: "Terms", exact: true })).toHaveAttribute("href", "/terms");
 });
 
-test("home, contact and services publish valid nonce-protected structured data and canonicals", async ({ page }) => {
+test("home, contact and services publish valid nonce-protected structured data and canonicals", async ({ page, baseURL }) => {
   for (const path of ["/", "/contact?service=Rolling%20Shutters", "/services/motorised-rolling-shutters", "/about", "/privacy", "/terms"]) {
     const response = await page.goto(path);
-    const canonical = new URL(path, "http://localhost:3000");
+    const canonical = new URL(path, baseURL);
     canonical.search = "";
     const actualCanonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     expect(new URL(actualCanonical!).href).toBe(canonical.href);
     const scripts = page.locator('script[type="application/ld+json"]');
     const shouldHaveData = path === "/" || path.startsWith("/contact") || path.startsWith("/services/");
-    await expect(scripts).toHaveCount(shouldHaveData ? 1 : 0);
+    await expect(scripts).toHaveCount(path === "/" ? 2 : shouldHaveData ? 1 : 0);
     if (shouldHaveData) {
-      const data = JSON.parse((await scripts.textContent())!);
+      const data = JSON.parse((await scripts.first().textContent())!);
       expect(data["@context"]).toBe("https://schema.org");
-      const nonce = await scripts.evaluate((element) => (element as HTMLScriptElement).nonce);
+      const nonce = await scripts.first().evaluate((element) => (element as HTMLScriptElement).nonce);
       expect(nonce).toBeTruthy();
       expect(response?.headers()["content-security-policy"]).toContain(`'nonce-${nonce}'`);
+      if (path === "/") {
+        const website = scripts.nth(1);
+        const site = JSON.parse((await website.textContent())!);
+        expect(site["@type"]).toBe("WebSite");
+        expect(site.name).toBe("Sahu Fabrication Works");
+        expect(site.publisher["@id"]).toBe(data["@id"]);
+        const websiteNonce = await website.evaluate(element => (element as HTMLScriptElement).nonce);
+        expect(websiteNonce).toBe(nonce);
+      }
       if (path.startsWith("/services/")) {
         expect(data["@graph"][0]["@type"]).toBe("Service");
         expect(data["@graph"][1].itemListElement).toHaveLength(3);
