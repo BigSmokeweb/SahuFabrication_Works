@@ -53,9 +53,10 @@ test("service mega menu supports categories, search, dismissal and mobile naviga
       ),
       String(width),
     ).toBe(true);
-    await panel
-      .getByRole("link", { name: /Polycarbonate rolling shutters/ })
-      .click();
+    await Promise.all([
+      page.waitForURL(/\/services\/polycarbonate-rolling-shutters$/),
+      panel.getByRole("link", { name: /Polycarbonate rolling shutters/ }).click(),
+    ]);
     await expect(page).toHaveURL(/\/services\/polycarbonate-rolling-shutters$/);
     await expect(
       page.getByRole("button", { name: "Open navigation" }),
@@ -328,6 +329,7 @@ test("responsive widths have no horizontal overflow and menu works", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Open navigation" }).click();
   await page
+    .locator("header")
     .getByRole("navigation")
     .getByRole("link", { name: "Contact Us", exact: true })
     .click();

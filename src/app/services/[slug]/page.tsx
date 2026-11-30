@@ -172,7 +172,7 @@ export default async function Service({
         <div className="service-product-visual">
           <Image
             src={category.image}
-            alt={`${category.title} range`}
+            alt={category.imageAlt}
             width={1200}
             height={800}
             priority
@@ -379,7 +379,7 @@ export default async function Service({
               <Link key={item.slug} href={`/services/${item.slug}`}>
                 <Image
                   src={item.image}
-                  alt={item.title}
+                  alt={item.imageAlt}
                   width={1200}
                   height={800}
                   sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
