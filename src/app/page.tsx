@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
-import { localBusinessJsonLd } from "@/lib/structured-data";
+import { localBusinessJsonLd, websiteJsonLd } from "@/lib/structured-data";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Ruler, Layers, Wrench } from "lucide-react";
@@ -9,6 +9,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={localBusinessJsonLd()} />
+      <JsonLd data={websiteJsonLd()} />
       <Hero />
       <section className="section wrap about-section">
         <div className="about-visual workshop-visual">
@@ -35,7 +36,8 @@ export default function Home() {
           <p>
             Sahu Fabrication Works brings together rolling shutters, gates,
             safety doors and aluminium work for homes, businesses and industrial
-            spaces in Thane.
+            spaces. Our workshop is in Louis Wadi, Thane West, beside New Lucky
+            Autoparts and near Riddhi Siddhi Complex.
           </p>
           <p>
             Every opening and every site is different. We start with your

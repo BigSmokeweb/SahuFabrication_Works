@@ -56,6 +56,27 @@ describe("Enquiry validation", () => {
   );
 });
 describe("Request integrity and delivery", () => {
+  it("saves to the inbox before notifying and confirms receipt even if email fails", async () => {
+    const { deps } = setup();
+    const order: string[] = [];
+    const save = vi.fn(async () => { order.push("save"); return true; });
+    deps.send.mockImplementation(async () => { order.push("email"); return false; });
+    const response = await createEnquiryHandler({ ...deps, save })(request());
+    expect(response.status).toBe(200);
+    expect((await response.json()).message).toContain("received");
+    expect(order).toEqual(["save", "email"]);
+  });
+  it("never confirms or emails an enquiry that could not be saved", async () => {
+    const { deps } = setup();
+    const response = await createEnquiryHandler({ ...deps, save: async () => false })(request());
+    expect(response.status).toBe(503);
+    expect(deps.send).not.toHaveBeenCalled();
+  });
+  it("a thrown email error does not lose an already stored enquiry", async () => {
+    const { deps } = setup();
+    deps.send.mockRejectedValue(new Error("provider unavailable"));
+    expect((await createEnquiryHandler({ ...deps, save: async () => true })(request())).status).toBe(200);
+  });
   it("rejects a cross-origin request before email", async () => {
     const { handler, deps } = setup();
     expect(

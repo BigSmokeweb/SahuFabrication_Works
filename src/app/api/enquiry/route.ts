@@ -3,18 +3,9 @@ import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Resend } from "resend";
 import { createEnquiryHandler, formatEnquiry } from "@/lib/enquiry-handler";
+import { isEnquiryDeliveryConfigured } from "@/lib/enquiry-config";
+import { saveEnquiry } from "@/lib/enquiry-store";
 export const runtime = "nodejs";
-const needed = [
-  "RESEND_API_KEY",
-  "ENQUIRY_TO_EMAIL",
-  "ENQUIRY_FROM_EMAIL",
-  "UPSTASH_REDIS_REST_URL",
-  "UPSTASH_REDIS_REST_TOKEN",
-  "RATE_LIMIT_SALT",
-  "SITE_URL",
-      "TURNSTILE_SECRET_KEY",
-      "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
-];
 // Compare against the normalised origin so a trailing slash or path in
 // SITE_URL cannot silently break (or loosen) the origin check.
 function siteOrigin() {
@@ -25,8 +16,8 @@ function siteOrigin() {
   }
 }
 export const POST = createEnquiryHandler({
-  configured: () =>
-    needed.every((k) => !!process.env[k]) && process.env.VERCEL === "1",
+  configured: isEnquiryDeliveryConfigured,
+  save: saveEnquiry,
   allowedOrigin: (origin) =>
     !!origin &&
     (origin === siteOrigin() ||
@@ -84,6 +75,7 @@ export const POST = createEnquiryHandler({
     return total.success && total.reason !== "timeout";
   },
   async send(data, key) {
+    if (!["RESEND_API_KEY", "ENQUIRY_TO_EMAIL", "ENQUIRY_FROM_EMAIL"].every(name => !!process.env[name])) return false;
     const resend = new Resend(process.env.RESEND_API_KEY);
     const result = await resend.emails.send(
       {

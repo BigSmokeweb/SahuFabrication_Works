@@ -1453,6 +1453,11 @@ header {
 .contact-item a {
   color: var(--accent);
 }
+.contact-item p a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
 .form-panel {
   border-radius: 18px;
   background: var(--platinum);

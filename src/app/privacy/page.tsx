@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { business } from "@/lib/business";
-const lastUpdated = "29 November 2026";
+import { retentionDays } from "@/lib/admin-config";
+const lastUpdated = "1 December 2026";
 // TODO(owner): have a qualified lawyer review this page before launch
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -8,15 +9,16 @@ export const metadata: Metadata = {
     "How enquiry information is handled by the Sahu Fabrication Works website.",
 };
 export default function Privacy() {
+  const days = retentionDays();
   return (
     <>
       <article className="section wrap prose page-content">
         <h1 className="content-title">Privacy policy.</h1>
         <p>Last updated: {lastUpdated}</p>
-        {(business.privacyEmail === null || business.retentionMonths === null) && (
+        {days === null && (
           <p className="notice">
-            Privacy contact and retention details are awaiting confirmation.
-            Please check these details before sharing personal information.
+            Online enquiry storage is awaiting configuration. You can contact
+            us by email while the enquiry desk is being set up.
           </p>
         )}
         <h2>Who we are</h2>
@@ -36,8 +38,10 @@ export default function Privacy() {
         </p>
         <h2>Delivery and service providers</h2>
         <p>
-          Configured enquiries are transmitted to the business by Resend, an
-          email delivery provider. The website is prepared for Vercel hosting. A
+          When enabled, enquiries and staff follow-up notes are stored in
+          Upstash Redis and available only through our private admin desk.
+          If email notifications are configured, a copy of the enquiry is sent
+          to our business email using Resend. The website uses Vercel hosting. A
           hashed network address is used by Upstash Redis to enforce temporary
           abuse limits. Cloudflare Turnstile checks submissions for automated
           abuse and may process network and browser information for that purpose.
@@ -51,10 +55,10 @@ export default function Privacy() {
           saved in browser storage by this website. Email acceptance does not
           guarantee that an email has reached the recipient’s inbox.
         </p>
-        {business.retentionMonths !== null && (
+        {days !== null && (
           <>
             <h2>How long we keep enquiries</h2>
-            <p>We keep enquiries for up to {business.retentionMonths} months, then delete them.</p>
+            <p>Website enquiries and internal notes are automatically removed from the admin inbox {days} days after submission. Editing an enquiry does not extend this period. Copies sent to our email inbox are managed separately; contact us to request removal.</p>
           </>
         )}
         <h2>Your rights</h2>
@@ -66,15 +70,18 @@ export default function Privacy() {
           may prevent us from continuing to respond to your enquiry. This notice
           does not claim full compliance with every legal requirement.
         </p>
-        {business.privacyEmail && (
+        {(business.privacyEmail || business.enquiryEmail) && (
           <>
             <h2>How to contact us about your data</h2>
-            <p>Send your privacy request to <a href={`mailto:${business.privacyEmail}`}>{business.privacyEmail}</a>.</p>
+            <p>Send your privacy request to <a href={`mailto:${business.privacyEmail || business.enquiryEmail}`}>{business.privacyEmail || business.enquiryEmail}</a>.</p>
           </>
         )}
         <h2>Cookies and external services</h2>
         <p>
           No advertising cookies or analytics are installed by this application.
+          The private admin desk uses an essential, secure sign-in cookie that
+          expires after eight hours. No customer enquiry drafts are saved in
+          browser storage.
           The embedded Google Map loads from Google and may send Google your
           network address and browser information or use cookies under its own
           privacy terms. Get Directions opens Google Maps, where you can choose

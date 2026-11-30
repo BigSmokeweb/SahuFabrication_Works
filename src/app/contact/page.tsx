@@ -4,6 +4,7 @@ import { localBusinessJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { AdminShortcut } from "@/components/admin-shortcut";
 import { isEnquiryDeliveryConfigured } from "@/lib/enquiry-config";
 import { shopVisitNote } from "@/lib/workshop";
 import {
@@ -28,6 +29,7 @@ export default async function Contact({
   return (
     <>
       <JsonLd data={localBusinessJsonLd()} />
+      <AdminShortcut />
       <section className="section wrap contact-layout page-content">
         <div className="contact-info">
           <p className="eyebrow">GET IN TOUCH</p>
@@ -83,8 +85,8 @@ export default async function Contact({
               </p>
             ) : (
               <p>
-                Our direct contact details are being confirmed. Online enquiry
-                delivery will open after setup.
+                Our direct phone number is being confirmed. You can email us at{" "}
+                <a href={`mailto:${business.enquiryEmail}`}>{business.enquiryEmail}</a>.
               </p>
             )}
           </div>
